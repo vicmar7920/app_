@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Love - Citas & Nosotros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Variables dinámicas controladas por las 5 paletas */
+        :root {
+            --bg-1: #95d5b2;
+            --bg-2: #fefae0;
+            --bg-3: #fde68a;
+            --text-main: #102a20;
+            --text-muted: #2d5a47;
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(16, 42, 32, 0.15);
+            --card-shadow: 0 12px 28px -6px rgba(16, 42, 32, 0.18);
+            --accent-1: #16a34a;
+            --accent-2: #eab308;
+            --accent-text: #ffffff;
+            --pill-bg: rgba(22, 163, 74, 0.13);
+            --title-shadow: 0 6px 22px rgba(22, 163, 74, 0.36);
+            --sparkle-color: #d97706;
+            --orb-1: rgba(74, 222, 128, 0.34);
+            --orb-2: rgba(250, 204, 21, 0.30);
+        }
+
+        body {
+            background: linear-gradient(125deg, var(--bg-1), var(--bg-2), var(--bg-3));
+            background-size: 280% 280%;
+            animation: gradientFlow 16s ease infinite;
+            color: var(--text-main);
+            transition: color 0.35s ease, background 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Esferas difuminadas de ambiente */
+        .ambient-orb-1 {
+            background: var(--orb-1);
+            filter: blur(78px);
+            animation: orbDriftA 12s ease-in-out infinite;
+        }
+        .ambient-orb-2 {
+            background: var(--orb-2);
+            filter: blur(88px);
+            animation: orbDriftB 14s ease-in-out infinite;
+        }
+        @keyframes orbDriftA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, -25px) scale(1.12); }
+        }
+        @keyframes orbDriftB {
+            0%, 100% { transform: translate(0, 0) scale(1.05); }
+            50% { transform: translate(-32px, 26px) scale(0.94); }
+        }
+
+        /* Tarjetas Bento Grid juguetonas */
+        .bento-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.35s ease, border-color 0.35s ease;
+        }
+        .bento-hover:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: var(--accent-text);
+            box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.22);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+        .btn-accent:hover { filter: brightness(1.06); }
+        .btn-accent:active { transform: scale(0.95); }
+
+        .pill-surface {
+            background-color: var(--pill-bg);
+            border: 1.5px solid var(--card-border);
+            color: var(--text-main);
+            transition: transform 0.15s ease, background-color 0.3s ease;
+        }
+        .pill-surface:active { transform: scale(0.96); }
+
+        .input-surface {
+            background-color: rgba(255, 255, 255, 0.68);
+            border: 2px solid var(--card-border);
+            color: var(--text-main);
+        }
+        .input-surface::placeholder {
+            color: var(--text-muted);
+            opacity: 0.72;
+        }
+        .dark-mode-theme .input-surface {
+            background-color: rgba(15, 23, 42, 0.68);
+        }
+
+        /* Título brillante con sombra */
+        .love-hero-title {
+            text-shadow: var(--title-shadow);
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.32) rotate(22deg); opacity: 1; }
+        }
+        .sparkle-star {
+            color: var(--sparkle-color);
+            animation: sparkleTwinkle 2.1s ease-in-out infinite;
+        }
+        .sparkle-d1 { animation-delay: 0.6s; }
+        .sparkle-d2 { animation-delay: 1.2s; }
+
+        /* 5 Animaciones distintas de partículas por paleta */
+        @keyframes animBambooFloat {
+            0% { transform: translate(-8vw, -10vh) rotate(-15deg) scale(0.9); opacity: 0; }
+            15% { opacity: 0.88; }
+            50% { transform: translate(48vw, 48vh) rotate(18deg) scale(1.08); opacity: 0.88; }
+            85% { opacity: 0.88; }
+            100% { transform: translate(108vw, 106vh) rotate(36deg) scale(0.95); opacity: 0; }
+        }
+        @keyframes animCloudDrift {
+            0% { transform: translateX(-20vw) translateY(0px) scale(0.95); opacity: 0; }
+            15% { opacity: 0.82; }
+            50% { transform: translateX(48vw) translateY(-18px) scale(1.06); opacity: 0.82; }
+            85% { opacity: 0.82; }
+            100% { transform: translateX(118vw) translateY(6px) scale(0.95); opacity: 0; }
+        }
+        @keyframes animBubbleRise {
+            0% { transform: translateY(106vh) translateX(0px) scale(0.75); opacity: 0; }
+            20% { opacity: 0.85; }
+            50% { transform: translateY(50vh) translateX(18px) scale(1.08); opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-14vh) translateX(-14px) scale(1.15); opacity: 0; }
+        }
+        @keyframes animFireflyGlow {
+            0%, 100% { transform: translate(0, 0) scale(0.75); opacity: 0.25; }
+            50% { transform: translate(28px, -30px) scale(1.35); opacity: 1; }
+        }
+        @keyframes animHeartWave {
+            0% { transform: translateY(105vh) translateX(0px) rotate(-10deg) scale(0.85); opacity: 0; }
+            25% { opacity: 0.88; }
+            50% { transform: translateY(50vh) translateX(26px) rotate(12deg) scale(1.12); opacity: 0.88; }
+            75% { opacity: 0.88; }
+            100% { transform: translateY(-14vh) translateX(-18px) rotate(-8deg) scale(0.95); opacity: 0; }
+        }
+
+        /* Animaciones orgánicas de las 11 mascotas estilo Talking Tom */
+        @keyframes petBreathe {
+            0%, 100% { transform: translateY(0px) scaleY(1); }
+            50% { transform: translateY(-5px) scaleY(1.032); }
+        }
+        @keyframes petEarL {
+            0%, 100% { transform: rotate(0deg); }
+            35% { transform: rotate(-13deg); }
+            70% { transform: rotate(6deg); }
+        }
+        @keyframes petEarR {
+            0%, 100% { transform: rotate(0deg); }
+            35% { transform: rotate(13deg); }
+            70% { transform: rotate(-6deg); }
+        }
+        @keyframes petTailWag {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(16deg); }
+        }
+        @keyframes petJumpHappy {
+            0% { transform: translateY(0) scale(1, 1); }
+            22% { transform: translateY(8px) scale(1.08, 0.9); }
+            55% { transform: translateY(-22px) scale(0.94, 1.09); }
+            82% { transform: translateY(3px) scale(1.03, 0.97); }
+            100% { transform: translateY(0) scale(1, 1); }
+        }
+        @keyframes petChewLoop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07, 0.94); }
+        }
+
+        .svg-breathe { transform-origin: 120px 215px; animation: petBreathe 3s ease-in-out infinite; }
+        .svg-ear-l { transform-origin: 72px 62px; animation: petEarL 3.5s ease-in-out infinite; }
+        .svg-ear-r { transform-origin: 168px 62px; animation: petEarR 3.5s ease-in-out infinite 0.35s; }
+        .svg-tail { transform-origin: 162px 175px; animation: petTailWag 2s ease-in-out infinite; }
+        .pet-do-jump { animation: petJumpHappy 0.62s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .pet-do-chew { animation: petChewLoop 0.26s ease-in-out 4; }
+
+        /* Efecto 3D pasar página en Cuadernos */
+        .notebook-perspective { perspective: 1500px; }
+        @keyframes flipPageNext {
+            0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+            48% { transform: rotateY(-80deg) scale(0.95); opacity: 0.3; }
+            52% { transform: rotateY(80deg) scale(0.95); opacity: 0.3; }
+            100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+        @keyframes flipPagePrev {
+            0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+            48% { transform: rotateY(80deg) scale(0.95); opacity: 0.3; }
+            52% { transform: rotateY(-80deg) scale(0.95); opacity: 0.3; }
+            100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+        .flip-next-anim { animation: flipPageNext 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: left center; }
+        .flip-prev-anim { animation: flipPagePrev 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: right center; }
+
+        .spiral-binding {
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 10px,
+                #f59e0b 10px,
+                #f59e0b 18px,
+                transparent 18px,
+                transparent 28px
+            );
+        }
+
+        /* Pulso de alarma urgente */
+        @keyframes urgentAlarmPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+            50% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+        }
+        .urgent-alarm-box {
+            animation: urgentAlarmPulse 1.4s infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen pb-24 sm:pb-12 select-none sm:select-auto">
+
+    <!-- Fondo Difuminado y Stickers Animados -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="ambient-orb-1 absolute -top-24 -left-24 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full"></div>
+        <div class="ambient-orb-2 absolute bottom-8 -right-24 w-96 h-96 sm:w-[500px] sm:h-[500px] rounded-full"></div>
+        <div id="particlesLayer" class="absolute inset-0"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BANNER GLOBAL DE ALERTA 🚨 IMPORTANTE ACTIVA                        -->
+    <!-- =================================================================== -->
+    <div id="globalUrgentBanner" class="hidden sticky top-0 z-50 px-3 pt-2">
+        <div class="max-w-6xl mx-auto rounded-3xl bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white p-3.5 sm:px-5 shadow-2xl urgent-alarm-box flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl animate-bounce">🚨</span>
+                <div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-90" id="urgentBannerSender">¡AVISO IMPORTANTE DE TU PAREJA!</div>
+                    <div class="font-display font-bold text-sm sm:text-base" id="urgentBannerText">¡Mirá el celu urgente!</div>
+                </div>
+            </div>
+            <button id="ackUrgentBtn" type="button" class="px-4 py-2 rounded-2xl bg-white text-rose-700 font-display font-bold text-xs sm:text-sm shadow-md shrink-0 hover:scale-105 transition-transform">
+                ✓ Ya lo vi
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BANNER GLOBAL DE LLAMADA / VIDEOLLAMADA ENTRANTE                    -->
+    <!-- =================================================================== -->
+    <div id="incomingCallBanner" class="hidden fixed inset-x-3 top-4 z-50 max-w-md mx-auto">
+        <div class="bento-card p-5 border-4 border-emerald-400 shadow-2xl space-y-4 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold animate-pulse">
+                📞 Llamada entrante entre personajes
+            </div>
+            <div class="flex flex-col items-center gap-1">
+                <div id="incomingCallEmoji" class="text-5xl animate-bounce">🐼</div>
+                <h3 id="incomingCallTitle" class="font-display font-bold text-xl">Panda te está llamando...</h3>
+                <p id="incomingCallSub" class="text-xs font-semibold opacity-80">Videollamada en vivo</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button id="rejectCallBtn" type="button" class="py-3 rounded-2xl bg-rose-600 text-white font-display font-bold text-sm shadow-md">
+                    📵 Rechazar
+                </button>
+                <button id="acceptCallBtn" type="button" class="py-3 rounded-2xl bg-emerald-600 text-white font-display font-bold text-sm shadow-md animate-pulse">
+                    ✅ Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BARRA SUPERIOR: TÍTULO BRILLANTE, CÓDIGO ÚNICO, PERFIL Y PALETAS    -->
+    <!-- =================================================================== -->
+    <header class="relative z-20 max-w-6xl mx-auto px-3 sm:px-5 pt-3 pb-2 space-y-2.5">
+        <div class="bento-card px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Título Principal con Brillitos -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="relative inline-flex items-center gap-1.5">
+                    <span class="sparkle-star text-xl sm:text-2xl">✦</span>
+                    <h1 class="love-hero-title font-display font-bold text-2xl sm:text-3xl tracking-tight">
+                        Love - Citas &amp; Nosotros
+                    </h1>
+                    <span class="sparkle-star sparkle-d1 text-lg sm:text-xl">✧</span>
+                    <span class="sparkle-star sparkle-d2 text-sm -mt-4">✦</span>
+                </div>
+
+                <!-- Botón sonido + autoguardado -->
+                <div class="flex items-center gap-1.5">
+                    <button id="toggleAudioFxBtn" type="button" class="px-2.5 py-1.5 rounded-2xl pill-surface text-xs font-extrabold" title="Activar/silenciar sonidos">
+                        <span id="audioFxLabel">🔊</span>
+                    </button>
+                    <span id="autoSaveBadge" class="px-2.5 py-1.5 rounded-2xl pill-surface text-[11px] font-extrabold">
+                        Guardado ✓
+                    </span>
+                </div>
+            </div>
+
+            <!-- Controles de Vínculo de Pareja + Cambio rápido Yo / Pareja -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Código único de pareja -->
+                <button id="openCoupleCodeModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold" title="Vincular o copiar código de pareja">
+                    <span>🔑</span>
+                    <span id="headerCoupleCode" class="font-display tracking-wider">LOVE-2026</span>
+                    <span class="opacity-70">⚙️</span>
+                </button>
+
+                <!-- Interruptor rápido Yo vs Pareja -->
+                <div class="inline-flex p-1 rounded-2xl pill-surface gap-1">
+                    <button id="switchToYoBtn" type="button" class="px-3 py-1 rounded-xl btn-accent text-xs font-extrabold">
+                        👤 Yo (<span id="yoNameShort">Yo</span>)
+                    </button>
+                    <button id="switchToParejaBtn" type="button" class="px-3 py-1 rounded-xl text-xs font-extrabold opacity-80 hover:opacity-100">
+                        💕 Pareja (<span id="parejaNameShort">Amor</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de 5 Paletas con difuminación -->
+        <div class="bento-card px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-xs font-extrabold shrink-0 pl-1 opacity-80">🎨 Tema:</span>
+            <div id="paletteButtonsRow" class="flex items-center gap-1.5"></div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CONTENEDOR PRINCIPAL DE LOS 4 BLOQUES SEPARADOS                     -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 pt-1 space-y-4">
+
+        <!-- =============================================================== -->
+        <!-- BLOQUE 1: MUNDO VIVO DE MASCOTAS (PROTAGONISTA AL ENTRAR)       -->
+        <!-- =============================================================== -->
+        <section id="blockMundo" class="space-y-4">
+            <!-- Cuadrito de herramientas de cuidado y estado -->
+            <div class="bento-card p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-3 py-1 rounded-full btn-accent text-xs font-extrabold">🐾 Mundo Vivo</span>
+                    <span id="petCareMetrics" class="text-xs font-extrabold opacity-85">
+                        💛 Felicidad: 88% · 🍽️ Pancita: 82% · 🧼 Limpieza: 90%
+                    </span>
+                </div>
+
+                <!-- Modos de cuidado compartido: Comer / Bañar / Jugar -->
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" data-care="feed" class="care-tab-btn px-3.5 py-1.5 rounded-2xl btn-accent text-xs font-extrabold">
+                        🍓 Comer (Arrastrar)
+                    </button>
+                    <button type="button" data-care="bath" class="care-tab-btn px-3.5 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">
+                        🛁 Bañar
+                    </button>
+                    <button type="button" data-care="play" class="care-tab-btn px-3.5 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">
+                        ⚽ Jugar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Escenario de los 2 personajes gigantes lado a lado -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- TARJETA PERSONAJE 1 (YO) -->
+                <div id="petCardYo" class="bento-card bento-hover p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3">
+                    <!-- Capa burbujas baño Yo -->
+                    <div id="bubblesLayerYo" class="hidden absolute inset-0 z-20"></div>
+
+                    <!-- Cabecera personaje Yo: nombre, edad editable y selector de 11 personajes -->
+                    <div class="flex items-center justify-between gap-2 z-10">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full btn-accent text-[11px] font-extrabold">👤 Perfil Yo</span>
+                                <span id="petSpeciesLabelYo" class="font-display font-bold text-base sm:text-lg">Panda</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 mt-1">
+                                <span class="text-xs font-bold opacity-80">🎂 Edad: <b id="petAgeDisplayYo">2 años</b></span>
+                                <button type="button" data-edit-age="yo" class="px-2 py-0.5 rounded-xl pill-surface text-[11px] font-extrabold">✏️ Edad</button>
+                            </div>
+                        </div>
+
+                        <button type="button" data-pick-char="yo" class="px-3 py-2 rounded-2xl pill-surface text-xs font-extrabold">
+                            🎭 Cambiar (11)
+                        </button>
+                    </div>
+
+                    <!-- SVG Gigante Interactivo Yo -->
+                    <div id="dropZoneYo" class="relative z-10 flex flex-col items-center justify-center py-2 cursor-pointer">
+                        <div id="svgHolderYo" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center"></div>
+                        <span class="text-[11px] font-bold opacity-75 mt-1">Tocame o arrastrame comida a la boca</span>
+                    </div>
+
+                    <!-- Acciones directas hacia Yo (Llamada / Videollamada / Foto instantánea) -->
+                    <div class="z-10 grid grid-cols-3 gap-2 pt-1">
+                        <button type="button" data-call-target="yo" data-call-mode="audio" class="py-2 px-2 rounded-2xl pill-surface text-xs font-extrabold text-center">
+                            📞 Llamar
+                        </button>
+                        <button type="button" data-call-target="yo" data-call-mode="video" class="py-2 px-2 rounded-2xl pill-surface text-xs font-extrabold text-center">
+                            📹 Video
+                        </button>
+                        <button type="button" data-snap-target="yo" class="py-2 px-2 rounded-2xl btn-accent text-xs font-extrabold text-center">
+                            📸 Foto Flash
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TARJETA PERSONAJE 2 (PAREJA) -->
+                <div id="petCardPareja" class="bento-card bento-hover p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between gap-3">
+                    <!-- Capa burbujas baño Pareja -->
+                    <div id="bubblesLayerPareja" class="hidden absolute inset-0 z-20"></div>
+
+                    <!-- Cabecera personaje Pareja -->
+                    <div class="flex items-center justify-between gap-2 z-10">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full btn-accent text-[11px] font-extrabold">💕 Perfil Pareja</span>
+                                <span id="petSpeciesLabelPareja" class="font-display font-bold text-base sm:text-lg">Dinosaurio Verde</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 mt-1">
+                                <span class="text-xs font-bold opacity-80">🎂 Edad: <b id="petAgeDisplayPareja">1 año y 6 meses</b></span>
+                                <button type="button" data-edit-age="pareja" class="px-2 py-0.5 rounded-xl pill-surface text-[11px] font-extrabold">✏️ Edad</button>
+                            </div>
+                        </div>
+
+                        <button type="button" data-pick-char="pareja" class="px-3 py-2 rounded-2xl pill-surface text-xs font-extrabold">
+                            🎭 Cambiar (11)
+                        </button>
+                    </div>
+
+                    <!-- SVG Gigante Interactivo Pareja -->
+                    <div id="dropZonePareja" class="relative z-10 flex flex-col items-center justify-center py-2 cursor-pointer">
+                        <div id="svgHolderPareja" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center"></div>
+                        <span class="text-[11px] font-bold opacity-75 mt-1">Tocame para llamar, mimar o alimentar</span>
+                    </div>
+
+                    <!-- Acciones directas hacia Pareja -->
+                    <div class="z-10 grid grid-cols-3 gap-2 pt-1">
+                        <button type="button" data-call-target="pareja" data-call-mode="audio" class="py-2 px-2 rounded-2xl pill-surface text-xs font-extrabold text-center">
+                            📞 Llamar
+                        </button>
+                        <button type="button" data-call-target="pareja" data-call-mode="video" class="py-2 px-2 rounded-2xl pill-surface text-xs font-extrabold text-center">
+                            📹 Video
+                        </button>
+                        <button type="button" data-snap-target="pareja" class="py-2 px-2 rounded-2xl btn-accent text-xs font-extrabold text-center">
+                            📸 Foto Flash
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bandeja Interactiva de Comida Arrastrable / Esponja de Baño / Juguetes + Globo de diálogo -->
+            <div class="bento-card p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div class="lg:col-span-5 p-3.5 rounded-3xl pill-surface space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span id="petReactionTitle" class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">💬 Mundo Interactivo</span>
+                        <span id="snapInboxBadge" class="hidden px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold cursor-pointer animate-bounce">
+                            📸 ¡Tenés 1 Foto Flash! Abrir
+                        </span>
+                    </div>
+                    <p id="petReactionSpeech" class="text-xs sm:text-sm font-bold leading-snug">
+                        ¡Arrastrá una comida hasta la boca de cualquiera de los dos, bañanos con burbujas o hacenos una videollamada!
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 space-y-2">
+                    <div id="careTrayInstruction" class="text-xs font-extrabold">
+                        🍽️ Arrastrá (o tocá) la comida directo a la boca del personaje:
+                    </div>
+                    <div id="careTrayItems" class="flex items-center gap-2 flex-wrap"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- BLOQUE 2: CITAS & CALENDARIO COMPARTIDO (CON BLOQUEO HORARIO)   -->
+        <!-- =============================================================== -->
+        <section id="blockCitas" class="hidden space-y-4">
+            <!-- Recordatorio si hoy hay cita -->
+            <div id="todayDateAlert" class="hidden bento-card p-4 border-l-8 border-amber-400 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl animate-bounce">⏰</span>
+                    <div>
+                        <div id="todayDateAlertTitle" class="font-display font-bold text-base">¡Hoy tienen cita!</div>
+                        <div id="todayDateAlertSub" class="text-xs font-semibold opacity-85"></div>
+                    </div>
+                </div>
+                <button id="requestBrowserNotifBtn" type="button" class="px-3.5 py-2 rounded-2xl btn-accent text-xs font-extrabold shrink-0">
+                    🔔 Activar aviso
+                </button>
+            </div>
+
+            <!-- Barra de acciones de Citas y Bloqueos de Horario -->
+            <div class="bento-card p-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-display font-bold text-xl">📅 Citas &amp; Agenda Compartida</h2>
+                    <p class="text-xs font-semibold opacity-80">Coordinen salidas juntos y marquen horarios ocupados para evitar cruces.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="openBusyBlockModalBtn" type="button" class="px-3.5 py-2.5 rounded-2xl pill-surface text-xs font-extrabold">
+                        🔒 Bloquear horario ocupado
+                    </button>
+                    <button id="openCreateDateModalBtn" type="button" class="px-4 py-2.5 rounded-2xl btn-accent font-display font-bold text-xs sm:text-sm">
+                        ➕ Nueva Cita
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Calendario Mensual Interactivo -->
+                <div class="lg:col-span-7 bento-card p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button id="calPrevMonthBtn" type="button" class="px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">◀ Anterior</button>
+                        <h3 id="calMonthHeader" class="font-display font-bold text-lg capitalize"></h3>
+                        <button id="calNextMonthBtn" type="button" class="px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">Siguiente ▶</button>
+                    </div>
+
+                    <div class="grid grid-cols-7 text-center text-xs font-extrabold opacity-75">
+                        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+                    </div>
+                    <div id="calDaysMatrix" class="grid grid-cols-7 gap-1.5"></div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-current/15 text-xs font-bold opacity-85">
+                        <span>❤️ Día con cita</span>
+                        <span>🔒 Horario ocupado</span>
+                        <span>🟡 Hoy</span>
+                    </div>
+                </div>
+
+                <!-- Detalle del día seleccionado + Lista de próximas citas -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bento-card p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 id="calSelectedDayLabel" class="font-display font-bold text-base">Agenda del día</h4>
+                            <button id="quickAddDateDayBtn" type="button" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-extrabold">
+                                + Cita aquí
+                            </button>
+                        </div>
+                        <div id="calSelectedDayAgenda" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bento-card p-4 sm:p-5 space-y-3">
+                        <h4 class="font-display font-bold text-base">💌 Todas nuestras citas</h4>
+                        <div id="allDatesCardsList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- BLOQUE 3: CUADERNOS DE RECUERDOS (ÁLBUM CON EDITOR DE FOTOS)    -->
+        <!-- =============================================================== -->
+        <section id="blockCuadernos" class="hidden space-y-4">
+            <!-- Selector de cuadernos temáticos + Crear cuaderno -->
+            <div class="bento-card p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display font-bold text-xl">📖 Nuestros Cuadernos de Recuerdos</h2>
+                        <p class="text-xs font-semibold opacity-80">Creá cuadernos por temática, editá tus fotos antes de subirlas y pasá sus páginas.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="openNewNotebookBtn" type="button" class="px-3.5 py-2 rounded-2xl pill-surface text-xs font-extrabold">
+                            📚 Nuevo Cuaderno
+                        </button>
+                        <button id="openAddPageModalBtn" type="button" class="px-4 py-2 rounded-2xl btn-accent font-display font-bold text-xs sm:text-sm">
+                            📷 Agregar Foto / Hoja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista de cuadernos creados -->
+                <div id="notebooksTabsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+            </div>
+
+            <!-- Visor del Cuaderno Abierto con espiral y animación de pasar página -->
+            <div class="notebook-perspective">
+                <div id="notebookSheetCard" class="bento-card relative overflow-hidden p-4 sm:p-7 min-h-[410px] flex flex-col justify-between">
+                    <div class="hidden sm:block absolute left-3 top-6 bottom-6 w-3 spiral-binding pointer-events-none opacity-85"></div>
+
+                    <div id="notebookSheetBody" class="sm:pl-6 space-y-4"></div>
+
+                    <!-- Navegación de páginas -->
+                    <div class="sm:pl-6 pt-4 mt-4 border-t border-current/15 flex items-center justify-between gap-2">
+                        <button id="nbPrevPageBtn" type="button" class="px-4 py-2.5 rounded-2xl pill-surface font-display font-bold text-xs sm:text-sm">
+                            ◀ Página anterior
+                        </button>
+                        <span id="nbPageCounterText" class="font-display font-bold text-xs sm:text-sm">
+                            Página 1 de 1
+                        </span>
+                        <button id="nbNextPageBtn" type="button" class="px-4 py-2.5 rounded-2xl btn-accent font-display font-bold text-xs sm:text-sm">
+                            Siguiente página ▶
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- BLOQUE 4: MENSAJES, NOTAS DE VOZ Y ALERTA 🚨 IMPORTANTE         -->
+        <!-- =============================================================== -->
+        <section id="blockMensajes" class="hidden space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Columna Izquierda: Sección 🚨 IMPORTANTE (Alarma urgente) -->
+                <div class="lg:col-span-5 bento-card p-5 space-y-4 border-2 border-rose-500/40">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-3xl">🚨</span>
+                        <div>
+                            <h2 class="font-display font-bold text-lg sm:text-xl text-rose-600 dark:text-rose-400">Alerta 🚨 Importante</h2>
+                            <p class="text-xs font-semibold opacity-80">Dispara una alarma visual y sonora en la pantalla de tu pareja.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-quick-urgent="¡Mirá el celu un segundo porfa! 📱" class="quick-urgent-chip px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">📱 ¡Mirá el celu!</button>
+                            <button type="button" data-quick-urgent="¡Ya salí para vernos! 🏃💨" class="quick-urgent-chip px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">🏃 ¡Ya salí!</button>
+                            <button type="button" data-quick-urgent="Aviso urgente importante 🚨" class="quick-urgent-chip px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">🚨 Aviso urgente</button>
+                        </div>
+
+                        <input id="urgentInputText" type="text" maxlength="90" placeholder="Escribí el aviso importante..." class="w-full input-surface rounded-2xl px-4 py-2.5 text-sm font-semibold focus:outline-none">
+
+                        <button id="triggerUrgentAlarmBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 text-white font-display font-bold text-sm shadow-lg hover:brightness-105 active:scale-95 transition-all">
+                            🚨 Activar Alarma Importante
+                        </button>
+                    </div>
+
+                    <div id="urgentHistoryBox" class="space-y-2 pt-2 border-t border-current/15">
+                        <div class="text-xs font-extrabold opacity-75">Últimos avisos importantes:</div>
+                        <div id="urgentHistoryList" class="space-y-1.5 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Chat de Pareja + Notas de Voz -->
+                <div class="lg:col-span-7 bento-card p-4 sm:p-5 flex flex-col justify-between min-h-[430px] gap-3">
+                    <div class="flex items-center justify-between border-b border-current/15 pb-2.5">
+                        <div>
+                            <h2 class="font-display font-bold text-lg">💌 Mensajes &amp; Notas de Voz</h2>
+                            <p class="text-xs font-semibold opacity-75">Escribense o graben audios cortos con notificación al instante.</p>
+                        </div>
+                        <span id="activeSpeakerTag" class="px-3 py-1 rounded-full pill-surface text-xs font-extrabold">
+                            Escribiendo como Yo
+                        </span>
+                    </div>
+
+                    <!-- Hilo de mensajes y notas de voz -->
+                    <div id="chatMessagesThread" class="flex-1 overflow-y-auto space-y-2.5 max-h-72 pr-1 py-1"></div>
+
+                    <!-- Barra de envío de texto + Grabación de nota de voz -->
+                    <form id="chatSendForm" class="flex items-center gap-2 pt-2 border-t border-current/15">
+                        <button id="voiceRecordBtn" type="button" class="p-3 rounded-2xl pill-surface font-extrabold text-sm shrink-0" title="Grabar nota de voz">
+                            🎙️
+                        </button>
+                        <input id="chatMessageInput" type="text" placeholder="Dejá un mensaje lindo..." class="flex-1 input-surface rounded-2xl px-4 py-2.5 text-sm font-semibold focus:outline-none">
+                        <button type="submit" class="px-4 py-2.5 rounded-2xl btn-accent font-display font-bold text-sm shrink-0">
+                            Enviar 💌
+                        </button>
+                    </form>
+                    <div id="recordingStatusLine" class="hidden text-xs font-extrabold text-rose-600 animate-pulse">
+                        🔴 Grabando nota de voz... Tocá 🎙️ de nuevo para enviar.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN DE LOS 4 BLOQUES (INFERIOR EN MÓVIL, FLOTANTE)  -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-2 inset-x-2 sm:sticky sm:bottom-3 z-30 max-w-3xl mx-auto mt-6">
+        <div class="bento-card p-1.5 grid grid-cols-4 gap-1.5 shadow-2xl">
+            <button type="button" data-nav-block="mundo" class="nav-block-btn py-2.5 px-2 rounded-2xl btn-accent font-display font-bold text-xs sm:text-sm text-center">
+                🐾 Mundo
+            </button>
+            <button type="button" data-nav-block="citas" class="nav-block-btn py-2.5 px-2 rounded-2xl pill-surface font-display font-bold text-xs sm:text-sm text-center">
+                📅 Citas
+            </button>
+            <button type="button" data-nav-block="cuadernos" class="nav-block-btn py-2.5 px-2 rounded-2xl pill-surface font-display font-bold text-xs sm:text-sm text-center">
+                📖 Cuadernos
+            </button>
+            <button type="button" data-nav-block="mensajes" class="nav-block-btn relative py-2.5 px-2 rounded-2xl pill-surface font-display font-bold text-xs sm:text-sm text-center">
+                💌 Chat &amp; 🚨
+                <span id="unreadChatDot" class="hidden absolute top-1.5 right-2 w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: SELECTOR DE LOS 11 PERSONAJES                              -->
+    <!-- =================================================================== -->
+    <div id="characterPickerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-lg p-5 space-y-4 max-h-[88dvh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="charPickerHeading" class="font-display font-bold text-xl">Elegir personaje (11 opciones)</h3>
+                <button type="button" id="closeCharPickerBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+            <div id="charactersGridList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: EDITAR EDAD DEL PERSONAJE                                  -->
+    <!-- =================================================================== -->
+    <div id="ageEditorModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">🎂 Edad del personaje</h3>
+                <button type="button" id="closeAgeModalBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-preset-age="3 meses" class="age-preset-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold">3 meses</button>
+                <button type="button" data-preset-age="6 meses" class="age-preset-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold">6 meses</button>
+                <button type="button" data-preset-age="1 año" class="age-preset-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold">1 año</button>
+                <button type="button" data-preset-age="2 años" class="age-preset-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold">2 años</button>
+                <button type="button" data-preset-age="5 años" class="age-preset-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold">5 años</button>
+            </div>
+            <input id="customAgeInput" type="text" maxlength="24" placeholder="Ej. 1 año y 4 meses" class="w-full input-surface rounded-2xl px-4 py-2.5 text-sm font-semibold focus:outline-none">
+            <button id="saveAgeBtn" type="button" class="w-full py-2.5 rounded-2xl btn-accent font-display font-bold text-sm">Guardar edad ✓</button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: VIDEOLLAMADA / LLAMADA EN VIVO ENTRE PERSONAJES            -->
+    <!-- =================================================================== -->
+    <div id="activeCallModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-md p-5 space-y-4 text-center">
+            <div class="flex items-center justify-between">
+                <span id="callStatusPill" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold">
+                    🟢 En llamada · 00:00
+                </span>
+                <span id="callModeTag" class="text-xs font-extrabold opacity-80">📹 Videollamada</span>
+            </div>
+
+            <!-- Pantalla de video real o avatar animado -->
+            <div class="relative rounded-3xl overflow-hidden bg-slate-900 aspect-video flex items-center justify-center border-2 border-white/20">
+                <video id="localVideoStream" autoplay muted playsinline class="hidden w-full h-full object-cover"></video>
+                <div id="fallbackCallAvatarBox" class="flex flex-col items-center gap-2 text-white p-4">
+                    <div id="activeCallAvatarEmoji" class="text-6xl animate-bounce">🐼</div>
+                    <div id="activeCallPartnerLabel" class="font-display font-bold text-lg">Conectado con Pareja</div>
+                    <div class="text-xs opacity-75">Audio y personaje sincronizados</div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+                <button id="toggleCallMuteBtn" type="button" class="px-4 py-3 rounded-2xl pill-surface font-display font-bold text-xs">
+                    🎤 Micrófono ON
+                </button>
+                <button id="hangupCallBtn" type="button" class="px-6 py-3 rounded-2xl bg-rose-600 text-white font-display font-bold text-sm shadow-lg">
+                    📵 Colgar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 4: ENVIAR Y VER FOTOS INSTANTÁNEAS CON TEMPORIZADOR           -->
+    <!-- =================================================================== -->
+    <div id="snapSendModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-md p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">📸 Enviar Foto Flash Efímera</h3>
+                <button type="button" id="closeSnapSendBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block p-4 rounded-3xl pill-surface text-center cursor-pointer border-2 border-dashed">
+                    <span class="text-2xl block mb-1">📷</span>
+                    <span class="text-xs font-extrabold">Tomar o elegir foto instantánea</span>
+                    <input id="snapFileInput" type="file" accept="image/*" capture="environment" class="hidden">
+                </label>
+
+                <img id="snapSendPreview" class="hidden w-full max-h-52 object-cover rounded-2xl border-2 border-white/60" alt="Vista previa">
+
+                <div>
+                    <label class="block text-xs font-extrabold mb-1.5">⏱️ Segundos visibles al abrirla:</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" data-snap-sec="3" class="snap-sec-btn py-2 rounded-2xl pill-surface text-xs font-extrabold">3s</button>
+                        <button type="button" data-snap-sec="5" class="snap-sec-btn py-2 rounded-2xl btn-accent text-xs font-extrabold">5s</button>
+                        <button type="button" data-snap-sec="10" class="snap-sec-btn py-2 rounded-2xl pill-surface text-xs font-extrabold">10s</button>
+                        <button type="button" data-snap-sec="15" class="snap-sec-btn py-2 rounded-2xl pill-surface text-xs font-extrabold">15s</button>
+                    </div>
+                </div>
+
+                <input id="snapCaptionInput" type="text" maxlength="60" placeholder="Mensaje corto sobre la foto (opcional)..." class="w-full input-surface rounded-2xl px-3.5 py-2 text-xs font-semibold focus:outline-none">
+
+                <button id="confirmSendSnapBtn" type="button" class="w-full py-3 rounded-2xl btn-accent font-display font-bold text-sm">
+                    🚀 Mandar Foto Flash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visor con cuenta regresiva al abrir Foto Flash -->
+    <div id="snapViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-md p-5 space-y-3 text-center">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">📸 Foto Instantánea</span>
+                <span id="snapCountdownPill" class="px-3 py-1 rounded-full bg-rose-600 text-white font-display font-bold text-sm">
+                    ⏱️ 5s
+                </span>
+            </div>
+            <img id="snapViewerImg" class="w-full max-h-80 object-cover rounded-3xl border-2 border-white/50" alt="Foto efímera">
+            <p id="snapViewerCaption" class="text-sm font-bold"></p>
+            <p class="text-[11px] font-semibold opacity-75">Se autodestruye al llegar a 0 segundos...</p>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 5: CREAR / EDITAR CITA (CON VALIDACIÓN DE HORARIO OCUPADO)    -->
+    <!-- =================================================================== -->
+    <div id="dateFormModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bento-card w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-h-[92dvh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="dateFormHeading" class="font-display font-bold text-xl">💕 Nueva Cita</h3>
+                <button type="button" id="closeDateFormBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+
+            <form id="dateFormElement" class="space-y-3.5">
+                <input type="hidden" id="editingDateId">
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">¿Qué plan armamos?</label>
+                    <input id="dfTitle" type="text" required placeholder="Ej. Merienda y paseo por el parque" class="w-full input-surface rounded-2xl px-4 py-2.5 text-sm font-semibold focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">Día</label>
+                        <input id="dfDate" type="date" required class="w-full input-surface rounded-2xl px-3 py-2 text-sm font-semibold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">Hora exacta</label>
+                        <input id="dfTime" type="time" required class="w-full input-surface rounded-2xl px-3 py-2 text-sm font-semibold focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Alerta automática si choca con un horario ocupado -->
+                <div id="scheduleConflictWarning" class="hidden p-3 rounded-2xl bg-rose-600/15 border border-rose-500 text-rose-700 dark:text-rose-300 text-xs font-extrabold"></div>
+
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Lugar</label>
+                    <input id="dfPlace" type="text" placeholder="Ej. Cafetería, plaza, casa..." class="w-full input-surface rounded-2xl px-4 py-2 text-sm focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold mb-1.5">Seleccionar "Cositas" ✨</label>
+                    <div id="dfCositasGrid" class="flex flex-wrap gap-1.5 mb-2"></div>
+                    <div class="flex gap-2">
+                        <input id="dfCustomCosita" type="text" placeholder="Otra cosita..." class="flex-1 input-surface rounded-2xl px-3 py-1.5 text-xs focus:outline-none">
+                        <button type="button" id="dfAddCositaBtn" class="px-3 py-1.5 rounded-2xl pill-surface text-xs font-extrabold">+ Sumar</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Notas para los dos</label>
+                    <textarea id="dfNote" rows="2" placeholder="Detalles lindos o recordatorios..." class="w-full input-surface rounded-2xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" id="dfDeleteBtn" class="hidden px-3.5 py-2.5 rounded-2xl bg-rose-600/15 text-rose-600 text-xs font-extrabold">🗑️ Borrar</button>
+                    <div class="flex-1 flex justify-end gap-2">
+                        <button type="button" id="cancelDateFormBtn" class="px-4 py-2.5 rounded-2xl pill-surface text-xs font-bold">Cancelar</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-2xl btn-accent font-display font-bold text-sm">Guardar Cita ✓</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 6: BLOQUEAR HORARIO OCUPADO EN CALENDARIO                     -->
+    <!-- =================================================================== -->
+    <div id="busyBlockModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-md p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">🔒 Bloquear Horario Ocupado</h3>
+                <button type="button" id="closeBusyModalBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+            <form id="busyBlockForm" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">¿Quién tiene ocupado ese horario?</label>
+                    <select id="bbWhoSelect" class="w-full input-surface rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none">
+                        <option value="Yo">👤 Yo</option>
+                        <option value="Pareja">💕 Pareja</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Día</label>
+                    <input id="bbDateInput" type="date" required class="w-full input-surface rounded-2xl px-3.5 py-2 text-sm font-semibold focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">Hora inicio</label>
+                        <input id="bbStartInput" type="time" required value="14:00" class="w-full input-surface rounded-2xl px-3 py-2 text-sm font-semibold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">Hora fin</label>
+                        <input id="bbEndInput" type="time" required value="17:00" class="w-full input-surface rounded-2xl px-3 py-2 text-sm font-semibold focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Motivo (Estudio, trabajo, médico...)</label>
+                    <input id="bbReasonInput" type="text" required placeholder="Ej. Clase en la facu / Trabajo" class="w-full input-surface rounded-2xl px-3.5 py-2 text-sm font-semibold focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl btn-accent font-display font-bold text-sm">
+                    🔒 Guardar bloqueo en calendario
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 7: EDITOR PREVIO DE FOTO ANTES DE SUBIR AL CUADERNO           -->
+    <!-- =================================================================== -->
+    <div id="photoEditorModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bento-card w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[94dvh] overflow-y-auto space-y-3.5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">🎨 Editar Foto &amp; Guardar en Cuaderno</h3>
+                <button type="button" id="closePhotoEditorBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+
+            <!-- Selección de imagen -->
+            <div class="flex items-center justify-between gap-2">
+                <label class="px-3.5 py-2 rounded-2xl btn-accent text-xs font-extrabold cursor-pointer">
+                    📷 Elegir foto
+                    <input id="peFileInput" type="file" accept="image/*" class="hidden">
+                </label>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="peRotateBtn" class="px-3 py-2 rounded-2xl pill-surface text-xs font-extrabold">🔄 Girar 90°</button>
+                    <button type="button" id="peCropToggleBtn" class="px-3 py-2 rounded-2xl pill-surface text-xs font-extrabold">✂️ Cuadrado</button>
+                </div>
+            </div>
+
+            <!-- Lienzo de vista previa en vivo con filtros -->
+            <div class="rounded-3xl overflow-hidden bg-slate-900/20 flex items-center justify-center p-2 border border-current/15">
+                <canvas id="photoEditorCanvas" class="max-h-56 rounded-2xl shadow-md"></canvas>
+            </div>
+
+            <!-- Filtros predefinidos -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-filter="none" class="pe-filter-btn px-3 py-1.5 rounded-xl btn-accent text-xs font-extrabold shrink-0">Natural</button>
+                <button type="button" data-filter="warm" class="pe-filter-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold shrink-0">☀️ Cálido</button>
+                <button type="button" data-filter="vintage" class="pe-filter-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold shrink-0">🎞️ Vintage</button>
+                <button type="button" data-filter="bw" class="pe-filter-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold shrink-0">🖤 B&amp;N</button>
+                <button type="button" data-filter="pastel" class="pe-filter-btn px-3 py-1.5 rounded-xl pill-surface text-xs font-extrabold shrink-0">🌸 Pastel</button>
+            </div>
+
+            <!-- Sliders de Brillo y Contraste -->
+            <div class="grid grid-cols-2 gap-3 text-xs font-extrabold">
+                <div>
+                    <label>☀️ Brillo: <span id="peBrightVal">100%</span></label>
+                    <input id="peBrightnessRange" type="range" min="60" max="150" value="100" class="w-full accent-emerald-600">
+                </div>
+                <div>
+                    <label>🌗 Contraste: <span id="peContrastVal">100%</span></label>
+                    <input id="peContrastRange" type="range" min="60" max="150" value="100" class="w-full accent-emerald-600">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="peDateInput" type="date" required class="input-surface rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none">
+                <input id="peTitleInput" type="text" placeholder="Título del recuerdo..." class="input-surface rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none">
+            </div>
+
+            <textarea id="peDescInput" rows="2" placeholder="Pequeña descripción de este momento..." class="w-full input-surface rounded-2xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none"></textarea>
+
+            <button id="saveEditedPageBtn" type="button" class="w-full py-3 rounded-2xl btn-accent font-display font-bold text-sm">
+                📖 Pegar en el Cuaderno ✓
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 8: VÍNCULO DE CÓDIGO ÚNICO Y NOMBRES DE PAREJA                -->
+    <!-- =================================================================== -->
+    <div id="coupleCodeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bento-card w-full max-w-md p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">🔑 Código Único de Pareja</h3>
+                <button type="button" id="closeCoupleCodeModalBtn" class="p-2 rounded-2xl pill-surface text-xs font-extrabold">✕</button>
+            </div>
+            <p class="text-xs font-semibold opacity-80">
+                Compartan este mismo código para vincular sus 2 cuentas y sincronizar personajes, llamadas, citas, cuadernos y alertas.
+            </p>
+            <div class="flex gap-2">
+                <input id="modalCoupleCodeInput" type="text" maxlength="12" class="flex-1 input-surface rounded-2xl px-4 py-2.5 text-center font-display font-bold text-base uppercase tracking-widest focus:outline-none">
+                <button type="button" id="modalGenCodeBtn" class="px-3.5 py-2.5 rounded-2xl pill-surface text-xs font-extrabold">🎲 Nuevo</button>
+                <button type="button" id="modalCopyCodeBtn" class="px-3.5 py-2.5 rounded-2xl btn-accent text-xs font-extrabold">📋 Copiar</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Apodo Yo</label>
+                    <input id="modalYoNameInput" type="text" maxlength="18" class="w-full input-surface rounded-2xl px-3 py-2 text-xs font-bold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold mb-1">Apodo Pareja</label>
+                    <input id="modalParejaNameInput" type="text" maxlength="18" class="w-full input-surface rounded-2xl px-3 py-2 text-xs font-bold focus:outline-none">
+                </div>
+            </div>
+
+            <button id="saveCoupleSettingsBtn" type="button" class="w-full py-3 rounded-2xl btn-accent font-display font-bold text-sm">
+                Vincular &amp; Guardar ✓
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. MOTOR DE AUDIO WEB (SONIDOS SINTETIZADOS SIN URLS EXTERNAS)
+        // =========================================================================
+        const SoundEngine = (() => {
+            let ctx = null;
+            let muted = false;
+
+            function getCtx() {
+                if (muted) return null;
+                if (!ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) ctx = new AC();
+                }
+                if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+                return ctx;
+            }
+
+            return {
+                toggleMute() {
+                    muted = !muted;
+                    return !muted;
+                },
+                isEnabled() { return !muted; },
+                playCuteChirp(baseFreq = 480) {
+                    const c = getCtx();
+                    if (!c) return;
+                    const t = c.currentTime;
+                    const osc = c.createOscillator();
+                    const g = c.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(baseFreq, t);
+                    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.55, t + 0.12);
+                    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, t + 0.25);
+                    g.gain.setValueAtTime(0.001, t);
+                    g.gain.linearRampToValueAtTime(0.15, t + 0.04);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+                    osc.connect(g); g.connect(c.destination);
+                    osc.start(t); osc.stop(t + 0.27);
+                },
+                playChew() {
+                    const c = getCtx();
+                    if (!c) return;
+                    [0, 0.13, 0.26].forEach(off => {
+                        const t = c.currentTime + off;
+                        const osc = c.createOscillator();
+                        const g = c.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(240 + Math.random() * 60, t);
+                        osc.frequency.exponentialRampToValueAtTime(110, t + 0.09);
+                        g.gain.setValueAtTime(0.12, t);
+                        g.gain.exponentialRampToValueAtTime(0.001, t + 0.10);
+                        osc.connect(g); g.connect(c.destination);
+                        osc.start(t); osc.stop(t + 0.11);
+                    });
+                },
+                playPop() {
+                    const c = getCtx();
+                    if (!c) return;
+                    const t = c.currentTime;
+                    const osc = c.createOscillator();
+                    const g = c.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(450 + Math.random() * 250, t);
+                    osc.frequency.exponentialRampToValueAtTime(980, t + 0.08);
+                    g.gain.setValueAtTime(0.14, t);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+                    osc.connect(g); g.connect(c.destination);
+                    osc.start(t); osc.stop(t + 0.10);
+                },
+                playPageTurn() {
+                    const c = getCtx();
+                    if (!c) return;
+                    const t = c.currentTime;
+                    const len = Math.floor(c.sampleRate * 0.13);
+                    const buf = c.createBuffer(1, len, c.sampleRate);
+                    const ch = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.4));
+                    const src = c.createBufferSource();
+                    src.buffer = buf;
+                    const flt = c.createBiquadFilter();
+                    flt.type = "bandpass"; flt.frequency.setValueAtTime(1350, t);
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+                    src.connect(flt); flt.connect(g); g.connect(c.destination);
+                    src.start(t);
+                },
+                playRingtone() {
+                    const c = getCtx();
+                    if (!c) return;
+                    [587.33, 783.99, 987.77].forEach((f, i) => {
+                        const t = c.currentTime + i * 0.11;
+                        const osc = c.createOscillator();
+                        const g = c.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(f, t);
+                        g.gain.setValueAtTime(0.14, t);
+                        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+                        osc.connect(g); g.connect(c.destination);
+                        osc.start(t); osc.stop(t + 0.23);
+                    });
+                },
+                playUrgentAlarm() {
+                    const c = getCtx();
+                    if (!c) return;
+                    [0, 0.22, 0.44].forEach(off => {
+                        const t = c.currentTime + off;
+                        const osc = c.createOscillator();
+                        const g = c.createGain();
+                        osc.type = "sawtooth";
+                        osc.frequency.setValueAtTime(760, t);
+                        osc.frequency.linearRampToValueAtTime(980, t + 0.15);
+                        g.gain.setValueAtTime(0.11, t);
+                        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+                        osc.connect(g); g.connect(c.destination);
+                        osc.start(t); osc.stop(t + 0.18);
+                    });
+                }
+            };
+        })();
+
+        // =========================================================================
+        // 2. LAS 5 PALETAS CON DIFUMINACIÓN, STICKERS ANIMADOS Y CONTRASTE
+        // =========================================================================
+        const PALETTES = {
+            bambu: {
+                id: "bambu",
+                name: "Bambú & Tarde Dorada",
+                swatch: "linear-gradient(135deg, #86efac, #fde68a)",
+                dark: false,
+                vars: {
+                    "--bg-1": "#a7f3d0", "--bg-2": "#fef9c3", "--bg-3": "#bbf7d0",
+                    "--text-main": "#0f291e", "--text-muted": "#166534",
+                    "--card-bg": "rgba(255, 255, 255, 0.86)", "--card-border": "rgba(22, 101, 52, 0.18)",
+                    "--card-shadow": "0 14px 32px -8px rgba(22, 101, 52, 0.20)",
+                    "--accent-1": "#16a34a", "--accent-2": "#eab308", "--accent-text": "#ffffff",
+                    "--pill-bg": "rgba(22, 163, 74, 0.13)", "--title-shadow": "0 6px 22px rgba(22, 163, 74, 0.35)",
+                    "--sparkle-color": "#d97706", "--orb-1": "rgba(52, 211, 153, 0.34)", "--orb-2": "rgba(250, 204, 21, 0.30)"
+                },
+                particles: { icons: ["🎋", "🍃", "✨", "🌟"], anim: "animBambooFloat", count: 12 }
+            },
+            jurasico: {
+                id: "jurasico",
+                name: "Atardecer Jurásico",
+                swatch: "linear-gradient(135deg, #fdba74, #c4b5fd)",
+                dark: false,
+                vars: {
+                    "--bg-1": "#fed7aa", "--bg-2": "#fae8ff", "--bg-3": "#ddd6fe",
+                    "--text-main": "#3b0764", "--text-muted": "#6b21a8",
+                    "--card-bg": "rgba(255, 255, 255, 0.86)", "--card-border": "rgba(107, 33, 168, 0.18)",
+                    "--card-shadow": "0 14px 32px -8px rgba(107, 33, 168, 0.20)",
+                    "--accent-1": "#9333ea", "--accent-2": "#f97316", "--accent-text": "#ffffff",
+                    "--pill-bg": "rgba(147, 51, 234, 0.13)", "--title-shadow": "0 6px 22px rgba(147, 51, 234, 0.34)",
+                    "--sparkle-color": "#ea580c", "--orb-1": "rgba(251, 146, 60, 0.34)", "--orb-2": "rgba(192, 132, 252, 0.32)"
+                },
+                particles: { icons: ["☁️", "⭐", "✨", "🌅"], anim: "animCloudDrift", count: 11 }
+            },
+            algodon: {
+                id: "algodon",
+                name: "Nube de Algodón Panda",
+                swatch: "linear-gradient(135deg, #e0f2fe, #f8fafc)",
+                dark: false,
+                vars: {
+                    "--bg-1": "#e0f2fe", "--bg-2": "#f8fafc", "--bg-3": "#bae6fd",
+                    "--text-main": "#0c4a6e", "--text-muted": "#0369a1",
+                    "--card-bg": "rgba(255, 255, 255, 0.88)", "--card-border": "rgba(3, 105, 161, 0.18)",
+                    "--card-shadow": "0 14px 32px -8px rgba(2, 132, 199, 0.20)",
+                    "--accent-1": "#0284c7", "--accent-2": "#38bdf8", "--accent-text": "#ffffff",
+                    "--pill-bg": "rgba(2, 132, 199, 0.13)", "--title-shadow": "0 6px 22px rgba(2, 132, 199, 0.32)",
+                    "--sparkle-color": "#0284c7", "--orb-1": "rgba(56, 189, 248, 0.32)", "--orb-2": "rgba(167, 243, 208, 0.28)"
+                },
+                particles: { icons: ["🫧", "☁️", "🤍", "✨"], anim: "animBubbleRise", count: 12 }
+            },
+            selva: {
+                id: "selva",
+                name: "Selva Nocturna Suave",
+                swatch: "linear-gradient(135deg, #064e3b, #1e1b4b)",
+                dark: true,
+                vars: {
+                    "--bg-1": "#062c22", "--bg-2": "#132a3e", "--bg-3": "#2e1065",
+                    "--text-main": "#f8fafc", "--text-muted": "#86efac",
+                    "--card-bg": "rgba(15, 23, 42, 0.78)", "--card-border": "rgba(134, 239, 172, 0.25)",
+                    "--card-shadow": "0 16px 36px -8px rgba(0, 0, 0, 0.55)",
+                    "--accent-1": "#10b981", "--accent-2": "#a855f7", "--accent-text": "#ffffff",
+                    "--pill-bg": "rgba(16, 185, 129, 0.20)", "--title-shadow": "0 6px 24px rgba(16, 185, 129, 0.50)",
+                    "--sparkle-color": "#fde047", "--orb-1": "rgba(16, 185, 129, 0.28)", "--orb-2": "rgba(168, 85, 247, 0.28)"
+                },
+                particles: { icons: ["✨", "🌟", "💫", "🌿"], anim: "animFireflyGlow", count: 15 }
+            },
+            fresa: {
+                id: "fresa",
+                name: "Chicle & Pastel de Fresa",
+                swatch: "linear-gradient(135deg, #fda4af, #fbcfe8)",
+                dark: false,
+                vars: {
+                    "--bg-1": "#fecdd3", "--bg-2": "#fce7f3", "--bg-3": "#fed7aa",
+                    "--text-main": "#4c0519", "--text-muted": "#9d174d",
+                    "--card-bg": "rgba(255, 255, 255, 0.86)", "--card-border": "rgba(157, 23, 77, 0.18)",
+                    "--card-shadow": "0 14px 32px -8px rgba(190, 24, 93, 0.20)",
+                    "--accent-1": "#e11d48", "--accent-2": "#f472b6", "--accent-text": "#ffffff",
+                    "--pill-bg": "rgba(225, 29, 72, 0.13)", "--title-shadow": "0 6px 22px rgba(225, 29, 72, 0.34)",
+                    "--sparkle-color": "#f43f5e", "--orb-1": "rgba(251, 113, 133, 0.34)", "--orb-2": "rgba(244, 114, 182, 0.30)"
+                },
+                particles: { icons: ["💗", "🍓", "🌸", "✨"], anim: "animHeartWave", count: 12 }
+            }
+        };
+
+        // =========================================================================
+        // 3. CATÁLOGO DE LOS 11 PERSONAJES + GENERADOR DE SVG ARTICULADO
+        // =========================================================================
+        const SPECIES_CATALOG = {
+            panda:      { id: "panda",      name: "Panda",            emoji: "🐼", body: "#ffffff", accent: "#1e293b", belly: "#1e293b", earType: "round",  tailType: "short", bow: false, pitch: 560 },
+            dino_green: { id: "dino_green", name: "Dinosaurio Verde", emoji: "🦕", body: "#4ade80", accent: "#15803d", belly: "#fef08a", earType: "crest",  tailType: "dino",  bow: false, pitch: 380 },
+            dino_blue:  { id: "dino_blue",  name: "Dinosaurio Azul",  emoji: "🦖", body: "#38bdf8", accent: "#0369a1", belly: "#fde047", earType: "crest",  tailType: "dino",  bow: false, pitch: 410 },
+            gato:       { id: "gato",       name: "Gato",             emoji: "🐱", body: "#fb923c", accent: "#9a3412", belly: "#ffedd5", earType: "pointy", tailType: "long",  bow: false, pitch: 620 },
+            gata:       { id: "gata",       name: "Gata",             emoji: "🐈", body: "#f8fafc", accent: "#db2777", belly: "#fce7f3", earType: "pointy", tailType: "long",  bow: true,  pitch: 680 },
+            perro:      { id: "perro",      name: "Perro",            emoji: "🐶", body: "#d97706", accent: "#78350f", belly: "#fef3c7", earType: "floppy", tailType: "wag",   bow: false, pitch: 460 },
+            perra:      { id: "perra",      name: "Perra",            emoji: "🐕", body: "#f59e0b", accent: "#92400e", belly: "#fffbeb", earType: "floppy", tailType: "wag",   bow: true,  pitch: 540 },
+            conejo:     { id: "conejo",     name: "Conejo",           emoji: "🐰", body: "#e2e8f0", accent: "#475569", belly: "#ffffff", earType: "bunny",  tailType: "puff",  bow: false, pitch: 650 },
+            coneja:     { id: "coneja",     name: "Coneja",           emoji: "🐇", body: "#fbcfe8", accent: "#be185d", belly: "#fff1f2", earType: "bunny",  tailType: "puff",  bow: true,  pitch: 700 },
+            dragon:     { id: "dragon",     name: "Dragón",           emoji: "🐉", body: "#a855f7", accent: "#581c87", belly: "#fde047", earType: "horns",  tailType: "dino",  bow: false, pitch: 340 },
+            oso:        { id: "oso",        name: "Oso",              emoji: "🐻", body: "#92400e", accent: "#451a03", belly: "#fde68a", earType: "round",  tailType: "short", bow: false, pitch: 360 }
+        };
+
+        function buildPetSVG(speciesId, slotKey) {
+            const sp = SPECIES_CATALOG[speciesId] || SPECIES_CATALOG.panda;
+
+            // Orejas / crestas / cuernos según especie
+            let earsMarkup = "";
+            if (sp.earType === "round") {
+                earsMarkup = `
+                    <g class="svg-ear-l"><circle cx="72" cy="62" r="24" fill="${sp.accent}"/><circle cx="72" cy="62" r="11" fill="#fb7185" opacity="0.55"/></g>
+                    <g class="svg-ear-r"><circle cx="168" cy="62" r="24" fill="${sp.accent}"/><circle cx="168" cy="62" r="11" fill="#fb7185" opacity="0.55"/></g>
+                `;
+            } else if (sp.earType === "pointy") {
+                earsMarkup = `
+                    <g class="svg-ear-l"><polygon points="56,82 70,34 100,68" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/><polygon points="64,76 72,46 92,68" fill="#fb7185" opacity="0.6"/></g>
+                    <g class="svg-ear-r"><polygon points="184,82 170,34 140,68" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/><polygon points="176,76 168,46 148,68" fill="#fb7185" opacity="0.6"/></g>
+                `;
+            } else if (sp.earType === "floppy") {
+                earsMarkup = `
+                    <g class="svg-ear-l"><ellipse cx="56" cy="96" rx="16" ry="34" transform="rotate(14 56 96)" fill="${sp.accent}"/></g>
+                    <g class="svg-ear-r"><ellipse cx="184" cy="96" rx="16" ry="34" transform="rotate(-14 184 96)" fill="${sp.accent}"/></g>
+                `;
+            } else if (sp.earType === "bunny") {
+                earsMarkup = `
+                    <g class="svg-ear-l"><ellipse cx="86" cy="40" rx="14" ry="36" transform="rotate(-10 86 40)" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/><ellipse cx="86" cy="40" rx="7" ry="25" transform="rotate(-10 86 40)" fill="#fb7185" opacity="0.6"/></g>
+                    <g class="svg-ear-r"><ellipse cx="154" cy="40" rx="14" ry="36" transform="rotate(10 154 40)" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/><ellipse cx="154" cy="40" rx="7" ry="25" transform="rotate(10 154 40)" fill="#fb7185" opacity="0.6"/></g>
+                `;
+            } else if (sp.earType === "crest") {
+                earsMarkup = `
+                    <polygon points="106,46 120,24 134,46" fill="#fbbf24" stroke="${sp.accent}" stroke-width="2.5"/>
+                    <polygon points="142,60 162,46 158,70" fill="#fbbf24" stroke="${sp.accent}" stroke-width="2.5"/>
+                    <polygon points="78,60 98,46 82,70" fill="#fbbf24" stroke="${sp.accent}" stroke-width="2.5"/>
+                `;
+            } else if (sp.earType === "horns") {
+                earsMarkup = `
+                    <g class="svg-ear-l"><polygon points="68,72 56,32 92,58" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/></g>
+                    <g class="svg-ear-r"><polygon points="172,72 184,32 148,58" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/></g>
+                `;
+            }
+
+            // Cola animada
+            let tailMarkup = "";
+            if (sp.tailType === "dino") {
+                tailMarkup = `<g class="svg-tail"><path d="M162 178 Q214 170 222 142 Q206 198 158 202 Z" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/></g>`;
+            } else if (sp.tailType === "long" || sp.tailType === "wag") {
+                tailMarkup = `<g class="svg-tail"><path d="M166 180 Q212 156 204 126" fill="none" stroke="${sp.accent}" stroke-width="12" stroke-linecap="round"/></g>`;
+            } else {
+                tailMarkup = `<g class="svg-tail"><circle cx="176" cy="184" r="14" fill="${sp.accent}"/></g>`;
+            }
+
+            // Manchas especiales de Panda o bigotes de gato/conejo
+            const pandaPatches = sp.id === "panda" ? `
+                <ellipse cx="92" cy="100" rx="19" ry="15" transform="rotate(-14 92 100)" fill="#1e293b"/>
+                <ellipse cx="148" cy="100" rx="19" ry="15" transform="rotate(14 148 100)" fill="#1e293b"/>
+            ` : "";
+
+            const whiskers = (sp.earType === "pointy" || sp.earType === "bunny") ? `
+                <path d="M56 112 L76 115 M54 122 L75 121 M184 112 L164 115 M186 122 L165 121" stroke="${sp.accent}" stroke-width="2" stroke-linecap="round"/>
+            ` : "";
+
+            const bowMarkup = sp.bow ? `
+                <g transform="translate(158, 56) rotate(22)">
+                    <polygon points="0,0 -15,-10 -15,10" fill="#f43f5e"/>
+                    <polygon points="0,0 15,-10 15,10" fill="#f43f5e"/>
+                    <circle cx="0" cy="0" r="4.5" fill="#fde047"/>
+                </g>
+            ` : "";
+
+            return `
+            <svg id="petSvg_${slotKey}" viewBox="0 0 240 235" class="w-full h-full overflow-visible drop-shadow-xl">
+                <g class="svg-breathe">
+                    ${tailMarkup}
+                    ${earsMarkup}
+                    <!-- Cuerpo -->
+                    <ellipse cx="120" cy="172" rx="50" ry="44" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3.2"/>
+                    <ellipse cx="120" cy="176" rx="30" ry="30" fill="${sp.belly}" opacity="0.9"/>
+                    <!-- Patitas -->
+                    <ellipse cx="92" cy="212" rx="19" ry="12" fill="${sp.accent}"/>
+                    <ellipse cx="148" cy="212" rx="19" ry="12" fill="${sp.accent}"/>
+                    <!-- Brazos -->
+                    <ellipse cx="68" cy="168" rx="14" ry="22" transform="rotate(24 68 168)" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/>
+                    <ellipse cx="172" cy="168" rx="14" ry="22" transform="rotate(-24 172 168)" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3"/>
+                    <!-- Cabeza grande -->
+                    <ellipse cx="120" cy="104" rx="64" ry="53" fill="${sp.body}" stroke="${sp.accent}" stroke-width="3.2"/>
+                    ${pandaPatches}
+                    <!-- Ojos con seguimiento -->
+                    <circle cx="94" cy="100" r="11" fill="#ffffff" stroke="${sp.accent}" stroke-width="1.8"/>
+                    <circle id="pupilL_${slotKey}" cx="94" cy="100" r="5.5" fill="#0f172a"/>
+                    <circle cx="91" cy="97" r="2.2" fill="#ffffff"/>
+
+                    <circle cx="146" cy="100" r="11" fill="#ffffff" stroke="${sp.accent}" stroke-width="1.8"/>
+                    <circle id="pupilR_${slotKey}" cx="146" cy="100" r="5.5" fill="#0f172a"/>
+                    <circle cx="143" cy="97" r="2.2" fill="#ffffff"/>
+
+                    <!-- Párpados parpadeo -->
+                    <circle id="lidL_${slotKey}" cx="94" cy="100" r="11.5" fill="${sp.body}" opacity="0"/>
+                    <circle id="lidR_${slotKey}" cx="146" cy="100" r="11.5" fill="${sp.body}" opacity="0"/>
+
+                    <!-- Rubor -->
+                    <ellipse id="blushL_${slotKey}" cx="78" cy="119" rx="10" ry="5.5" fill="#fb7185" opacity="0.38"/>
+                    <ellipse id="blushR_${slotKey}" cx="162" cy="119" rx="10" ry="5.5" fill="#fb7185" opacity="0.38"/>
+
+                    ${whiskers}
+                    <!-- Nariz y Boca dinámica -->
+                    <ellipse cx="120" cy="115" rx="7" ry="4.8" fill="${sp.accent}"/>
+                    <path id="mouth_${slotKey}" d="M108 125 Q120 136 132 125" fill="none" stroke="${sp.accent}" stroke-width="3.2" stroke-linecap="round"/>
+                    ${bowMarkup}
+                </g>
+            </svg>`;
+        }
+
+        // =========================================================================
+        // 4. ESTADO PERSISTENTE Y SINCRONIZACIÓN ENTRE CUENTAS (BroadcastChannel)
+        // =========================================================================
+        const STORAGE_KEY = "love_citas_nosotros_v3";
+        const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("love_citas_sync") : null;
+
+        const DEFAULT_COSITAS = [
+            "🧉 Llevar mate", "🥐 Postre dulce", "🎬 Película / Serie",
+            "🎶 Playlist", "📸 Sacar fotos", "🎁 Sorpresa", "🍦 Helado", "🧥 Abrigo"
+        ];
+
+        const FOOD_ITEMS = [
+            { emoji: "🎋", label: "Bambú" },
+            { emoji: "🍓", label: "Fresa" },
+            { emoji: "🍦", label: "Helado" },
+            { emoji: "🍉", label: "Sandía" },
+            { emoji: "🧁", label: "Pastelito" },
+            { emoji: "🌿", label: "Hoja jurásica" },
+            { emoji: "🦴", label: "Huesito" },
+            { emoji: "🥕", label: "Zanahoria" }
+        ];
+
+        let state = {
+            coupleCode: "LOVE-2026",
+            activeProfile: "yo", // "yo" | "pareja"
+            activeBlock: "mundo", // "mundo" | "citas" | "cuadernos" | "mensajes"
+            palette: "bambu",
+            careTab: "feed", // "feed" | "bath" | "play"
+            petMetrics: { happiness: 88, hunger: 82, clean: 90 },
+            profiles: {
+                yo: { name: "Yo", species: "panda", age: "2 años" },
+                pareja: { name: "Amor", species: "dino_green", age: "1 año y 6 meses" }
+            },
+            dates: [],
+            busyBlocks: [],
+            notebooks: [],
+            activeNotebookId: "nb-1",
+            activePageIndex: 0,
+            messages: [],
+            urgentAlert: null, // { id, from, text, time }
+            urgentHistory: [],
+            ephemeralSnap: null // { id, from, to, image, seconds, caption }
+        };
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (_) {}
+
+            // Datos iniciales amigables si es la primera vez
+            const today = new Date().toISOString().slice(0, 10);
+            if (!state.dates || state.dates.length === 0) {
+                state.dates = [{
+                    id: "date-init-1",
+                    title: "Merienda con cosas ricas y charla",
+                    date: today,
+                    time: "18:30",
+                    place: "Nuestro café favorito",
+                    cositas: ["🧉 Llevar mate", "🥐 Postre dulce", "📸 Sacar fotos"],
+                    note: "¡Podés editar esta cita o agregar horarios ocupados en el calendario!"
+                }];
+            }
+            if (!state.notebooks || state.notebooks.length === 0) {
+                state.notebooks = [
+                    {
+                        id: "nb-1",
+                        title: "Nuestras Primeras Citas",
+                        color: "💕",
+                        pages: [{
+                            id: "pg-1",
+                            date: today,
+                            title: "El comienzo de nuestro cuaderno",
+                            photo: "https://placehold.co/640x400/bbf7d0/14532d?text=🐼+Love+-+Citas+%26+Nosotros+🦕",
+                            description: "Acá guardamos fotos editadas, la fecha y una pequeña descripción de cada salida."
+                        }]
+                    },
+                    {
+                        id: "nb-2",
+                        title: "Momentos Random",
+                        color: "✨",
+                        pages: []
+                    }
+                ];
+                state.activeNotebookId = "nb-1";
+            }
+            if (!state.messages || state.messages.length === 0) {
+                state.messages = [{
+                    id: "msg-1",
+                    from: "pareja",
+                    type: "text",
+                    content: "¡Hola! Probá tocar mi personaje para llamarme o mandarme una foto flash 📸",
+                    time: getNowHHMM()
+                }];
+            }
+        }
+
+        function saveAndBroadcast(eventSignal = null) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const badge = document.getElementById("autoSaveBadge");
+                badge.textContent = "Guardando...";
+                setTimeout(() => { badge.textContent = "Guardado ✓"; }, 280);
+
+                if (syncChannel) {
+                    syncChannel.postMessage({
+                        coupleCode: state.coupleCode,
+                        state,
+                        signal: eventSignal
+                    });
+                }
+            } catch (e) {
+                console.warn("Storage full or blocked:", e);
+            }
+        }
+
+        if (syncChannel) {
+            syncChannel.onmessage = (ev) => {
+                const msg = ev.data;
+                if (!msg || msg.coupleCode !== state.coupleCode) return;
+                const currentActor = state.activeProfile;
+                state = { ...msg.state, activeProfile: currentActor };
+                applyPalette(state.palette, false);
+                renderAll();
+
+                if (msg.signal?.type === "CALL_REQUEST" && msg.signal.to === state.activeProfile) {
+                    showIncomingCallUI(msg.signal);
+                } else if (msg.signal?.type === "CALL_ACCEPTED") {
+                    openActiveCallUI(msg.signal.mode);
+                } else if (msg.signal?.type === "CALL_ENDED") {
+                    closeActiveCallUI(false);
+                } else if (msg.signal?.type === "URGENT_ALARM") {
+                    SoundEngine.playUrgentAlarm();
+                } else if (msg.signal?.type === "NEW_MESSAGE") {
+                    SoundEngine.playCuteChirp(640);
+                }
+            };
+        }
+
+        function getNowHHMM() {
+            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        function formatDateHuman(iso) {
+            if (!iso) return "";
+            const [y, m, d] = iso.split("-");
+            return `${d}/${m}/${y}`;
+        }
+        function escapeHtml(str) {
+            const d = document.createElement("div");
+            d.textContent = str || "";
+            return d.innerHTML;
+        }
+
+        // =========================================================================
+        // 5. APLICACIÓN DE PALETAS Y PARTÍCULAS ANIMADAS
+        // =========================================================================
+        function applyPalette(paletteId, persist = true) {
+            const pal = PALETTES[paletteId] || PALETTES.bambu;
+            state.palette = pal.id;
+            const root = document.documentElement;
+            Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+            document.body.classList.toggle("dark-mode-theme", !!pal.dark);
+
+            // Render botones paleta
+            const row = document.getElementById("paletteButtonsRow");
+            row.innerHTML = "";
+            Object.values(PALETTES).forEach(p => {
+                const active = p.id === state.palette;
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-extrabold shrink-0 transition-all ${
+                    active ? "btn-accent scale-105" : "pill-surface opacity-85 hover:opacity-100"
+                }`;
+                b.innerHTML = `<span class="w-3.5 h-3.5 rounded-full border border-white/80" style="background:${p.swatch}"></span><span>${p.name}</span>`;
+                b.addEventListener("click", () => {
+                    SoundEngine.playCuteChirp(580);
+                    applyPalette(p.id, true);
+                });
+                row.appendChild(b);
+            });
+
+            // Partículas animadas propias del tema
+            const layer = document.getElementById("particlesLayer");
+            layer.innerHTML = "";
+            for (let i = 0; i < pal.particles.count; i++) {
+                const sp = document.createElement("span");
+                sp.textContent = pal.particles.icons[i % pal.particles.icons.length];
+                sp.className = "absolute text-xl sm:text-2xl opacity-0 select-none";
+                sp.style.left = `${(i * 8.4 + 3) % 94}%`;
+                if (pal.particles.anim === "animFireflyGlow") {
+                    sp.style.top = `${10 + (i * 7.6) % 80}%`;
+                }
+                const dur = 8.5 + (i % 5) * 2;
+                sp.style.animation = `${pal.particles.anim} ${dur}s ease-in-out ${i * 0.65}s infinite`;
+                layer.appendChild(sp);
+            }
+
+            if (persist) saveAndBroadcast();
+        }
+
+        // =========================================================================
+        // 6. NAVEGACIÓN ENTRE LOS 4 BLOQUES Y PERFILES YO / PAREJA
+        // =========================================================================
+        function switchBlock(blockName) {
+            state.activeBlock = blockName;
+            ["mundo", "citas", "cuadernos", "mensajes"].forEach(b => {
+                const el = document.getElementById("block" + b.charAt(0).toUpperCase() + b.slice(1));
+                el.classList.toggle("hidden", b !== blockName);
+            });
+            document.querySelectorAll(".nav-block-btn").forEach(btn => {
+                const active = btn.dataset.navBlock === blockName;
+                btn.classList.toggle("btn-accent", active);
+                btn.classList.toggle("pill-surface", !active);
+            });
+            if (blockName === "mensajes") {
+                document.getElementById("unreadChatDot").classList.add("hidden");
+            }
+            if (blockName === "cuadernos") renderNotebookViewer();
+            if (blockName === "citas") renderCalendarAndDates();
+        }
+
+        document.querySelectorAll(".nav-block-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                SoundEngine.playPageTurn();
+                switchBlock(btn.dataset.navBlock);
+            });
+        });
+
+        function switchActiveProfile(who) {
+            state.activeProfile = who;
+            SoundEngine.playCuteChirp(who === "yo" ? 540 : 620);
+            renderHeaderProfiles();
+            // Si hay llamada entrante para este perfil, mostrarla
+            if (window._pendingCallSignal && window._pendingCallSignal.to === who) {
+                showIncomingCallUI(window._pendingCallSignal);
+            }
+        }
+
+        document.getElementById("switchToYoBtn").addEventListener("click", () => switchActiveProfile("yo"));
+        document.getElementById("switchToParejaBtn").addEventListener("click", () => switchActiveProfile("pareja"));
+
+        function renderHeaderProfiles() {
+            document.getElementById("headerCoupleCode").textContent = state.coupleCode;
+            document.getElementById("yoNameShort").textContent = state.profiles.yo.name;
+            document.getElementById("parejaNameShort").textContent = state.profiles.pareja.name;
+
+            const yoBtn = document.getElementById("switchToYoBtn");
+            const parBtn = document.getElementById("switchToParejaBtn");
+            if (state.activeProfile === "yo") {
+                yoBtn.className = "px-3 py-1 rounded-xl btn-accent text-xs font-extrabold";
+                parBtn.className = "px-3 py-1 rounded-xl text-xs font-extrabold opacity-80 hover:opacity-100";
+                document.getElementById("activeSpeakerTag").textContent = `Escribiendo como ${state.profiles.yo.name} 👤`;
+            } else {
+                parBtn.className = "px-3 py-1 rounded-xl btn-accent text-xs font-extrabold";
+                yoBtn.className = "px-3 py-1 rounded-xl text-xs font-extrabold opacity-80 hover:opacity-100";
+                document.getElementById("activeSpeakerTag").textContent = `Escribiendo como ${state.profiles.pareja.name} 💕`;
+            }
+        }
+
+        // Modal código único de pareja
+        document.getElementById("openCoupleCodeModalBtn").addEventListener("click", () => {
+            document.getElementById("modalCoupleCodeInput").value = state.coupleCode;
+            document.getElementById("modalYoNameInput").value = state.profiles.yo.name;
+            document.getElementById("modalParejaNameInput").value = state.profiles.pareja.name;
+            document.getElementById("coupleCodeModal").classList.remove("hidden");
+        });
+        document.getElementById("closeCoupleCodeModalBtn").addEventListener("click", () => document.getElementById("coupleCodeModal").classList.add("hidden"));
+        document.getElementById("modalGenCodeBtn").addEventListener("click", () => {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "LOVE-";
+            for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            document.getElementById("modalCoupleCodeInput").value = code;
+        });
+        document.getElementById("modalCopyCodeBtn").addEventListener("click", () => {
+            const inp = document.getElementById("modalCoupleCodeInput");
+            inp.select();
+            document.execCommand("copy");
+            SoundEngine.playCuteChirp(680);
+        });
+        document.getElementById("saveCoupleSettingsBtn").addEventListener("click", () => {
+            const newCode = document.getElementById("modalCoupleCodeInput").value.trim().toUpperCase();
+            const yName = document.getElementById("modalYoNameInput").value.trim();
+            const pName = document.getElementById("modalParejaNameInput").value.trim();
+            if (newCode) state.coupleCode = newCode;
+            if (yName) state.profiles.yo.name = yName;
+            if (pName) state.profiles.pareja.name = pName;
+            document.getElementById("coupleCodeModal").classList.add("hidden");
+            saveAndBroadcast();
+            renderAll();
+        });
+
+        // =========================================================================
+        // 7. BLOQUE 1: MUNDO VIVO DE MASCOTAS (COMER, BAÑAR, JUGAR, LLAMADAS, FLASH)
+        // =========================================================================
+        function setPetMouthOpen(slotKey, open) {
+            const m = document.getElementById(`mouth_${slotKey}`);
+            if (!m) return;
+            if (open) {
+                m.setAttribute("d", "M104 122 Q120 148 136 122 Z");
+                m.setAttribute("fill", "#fb7185");
+            } else {
+                m.setAttribute("d", "M108 125 Q120 136 132 125");
+                m.setAttribute("fill", "none");
+            }
+        }
+
+        function animatePetReaction(slotKey, type, speechText) {
+            const svg = document.getElementById(`petSvg_${slotKey}`);
+            const bL = document.getElementById(`blushL_${slotKey}`);
+            const bR = document.getElementById(`blushR_${slotKey}`);
+            const sp = SPECIES_CATALOG[state.profiles[slotKey].species] || SPECIES_CATALOG.panda;
+
+            if (svg) {
+                svg.classList.remove("pet-do-jump", "pet-do-chew");
+                void svg.offsetWidth;
+                svg.classList.add(type === "eat" ? "pet-do-chew" : "pet-do-jump");
+            }
+            if (bL && bR) {
+                bL.setAttribute("opacity", "0.9"); bR.setAttribute("opacity", "0.9");
+                setTimeout(() => { bL.setAttribute("opacity", "0.38"); bR.setAttribute("opacity", "0.38"); }, 1600);
+            }
+
+            if (type === "eat") {
+                SoundEngine.playChew();
+                setPetMouthOpen(slotKey, true);
+                setTimeout(() => setPetMouthOpen(slotKey, false), 900);
+                state.petMetrics.hunger = Math.min(100, state.petMetrics.hunger + 9);
+                state.petMetrics.happiness = Math.min(100, state.petMetrics.happiness + 4);
+            } else if (type === "bath") {
+                SoundEngine.playPop();
+                state.petMetrics.clean = Math.min(100, state.petMetrics.clean + 10);
+                state.petMetrics.happiness = Math.min(100, state.petMetrics.happiness + 4);
+            } else {
+                SoundEngine.playCuteChirp(sp.pitch);
+                setPetMouthOpen(slotKey, true);
+                setTimeout(() => setPetMouthOpen(slotKey, false), 650);
+                state.petMetrics.happiness = Math.min(100, state.petMetrics.happiness + 7);
+            }
+
+            document.getElementById("petReactionTitle").textContent = `${sp.emoji} ${sp.name} (${state.profiles[slotKey].name}) dice:`;
+            document.getElementById("petReactionSpeech").textContent = speechText;
+            updateMetricsBanner();
+            saveAndBroadcast();
+        }
+
+        function updateMetricsBanner() {
+            const m = state.petMetrics;
+            document.getElementById("petCareMetrics").textContent =
+                `💛 Felicidad: ${m.happiness}% · 🍽️ Pancita: ${m.hunger}% · 🧼 Limpieza: ${m.clean}%`;
+        }
+
+        function spawnSoapBubbles(slotKey) {
+            const layer = document.getElementById(slotKey === "yo" ? "bubblesLayerYo" : "bubblesLayerPareja");
+            layer.classList.remove("hidden");
+            layer.innerHTML = "";
+            const tints = ["rgba(125,211,252,0.65)", "rgba(244,114,182,0.58)", "rgba(167,243,208,0.65)"];
+            for (let i = 0; i < 10; i++) {
+                const b = document.createElement("button");
+                b.type = "button";
+                const sz = 26 + (i % 4) * 9;
+                b.style.width = sz + "px"; b.style.height = sz + "px";
+                b.style.left = `${14 + (i * 7.8) % 72}%`;
+                b.style.top = `${18 + (i * 11) % 62}%`;
+                b.style.background = tints[i % tints.length];
+                b.className = "absolute rounded-full border-2 border-white shadow-md hover:scale-110 transition-transform";
+                b.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    SoundEngine.playPop();
+                    b.remove();
+                    state.petMetrics.clean = Math.min(100, state.petMetrics.clean + 2);
+                    updateMetricsBanner();
+                });
+                layer.appendChild(b);
+            }
+        }
+
+        function renderCareTray() {
+            const instr = document.getElementById("careTrayInstruction");
+            const itemsRow = document.getElementById("careTrayItems");
+            document.getElementById("bubblesLayerYo").classList.add("hidden");
+            document.getElementById("bubblesLayerPareja").classList.add("hidden");
+            itemsRow.innerHTML = "";
+
+            if (state.careTab === "feed") {
+                instr.textContent = "🍽️ Arrastrá (o tocá) la comida directo a la boca de cualquiera de los dos:";
+                FOOD_ITEMS.forEach(food => {
+                    const chip = document.createElement("button");
+                    chip.type = "button";
+                    chip.draggable = true;
+                    chip.className = "px-3 py-2 rounded-2xl bg-white/85 text-slate-900 font-display font-bold text-xl shadow-md cursor-grab active:cursor-grabbing hover:scale-110 transition-transform";
+                    chip.textContent = food.emoji;
+                    chip.title = food.label;
+
+                    chip.addEventListener("dragstart", (e) => {
+                        e.dataTransfer.setData("text/plain", JSON.stringify(food));
+                        setPetMouthOpen("yo", true);
+                        setPetMouthOpen("pareja", true);
+                    });
+                    chip.addEventListener("dragend", () => {
+                        setPetMouthOpen("yo", false);
+                        setPetMouthOpen("pareja", false);
+                    });
+
+                    // Soporte táctil para arrastrar a la boca en celular/iPad
+                    chip.addEventListener("touchstart", () => {
+                        setPetMouthOpen("yo", true);
+                        setPetMouthOpen("pareja", true);
+                    }, { passive: true });
+                    chip.addEventListener("touchend", (e) => {
+                        setPetMouthOpen("yo", false);
+                        setPetMouthOpen("pareja", false);
+                        const t = e.changedTouches[0];
+                        if (!t) return;
+                        ["yo", "pareja"].forEach(slot => {
+                            const box = document.getElementById(slot === "yo" ? "dropZoneYo" : "dropZonePareja").getBoundingClientRect();
+                            if (t.clientX >= box.left - 20 && t.clientX <= box.right + 20 && t.clientY >= box.top - 20 && t.clientY <= box.bottom + 20) {
+                                animatePetReaction(slot, "eat", `¡Ñam ñam! Qué rico ${food.label} ${food.emoji}`);
+                            }
+                        });
+                    });
+
+                    chip.addEventListener("click", () => {
+                        animatePetReaction(state.activeProfile, "eat", `¡Ñam ñam! Comí ${food.label} ${food.emoji}`);
+                    });
+                    itemsRow.appendChild(chip);
+                });
+            } else if (state.careTab === "bath") {
+                instr.textContent = "🛁 Arrastrá la esponja sobre ellos o tocá las burbujas para explotarlas:";
+                spawnSoapBubbles("yo");
+                spawnSoapBubbles("pareja");
+
+                const sponge = document.createElement("button");
+                sponge.type = "button";
+                sponge.draggable = true;
+                sponge.className = "px-4 py-2 rounded-2xl bg-amber-300 text-slate-900 font-display font-bold text-sm shadow-md cursor-grab";
+                sponge.textContent = "🧽 Esponja jabonosa";
+                sponge.addEventListener("click", () => {
+                    spawnSoapBubbles("yo");
+                    spawnSoapBubbles("pareja");
+                    animatePetReaction(state.activeProfile, "bath", "¡Más burbujas! Qué fresquito y limpito quedó todo 🫧");
+                });
+
+                const showerBtn = document.createElement("button");
+                showerBtn.type = "button";
+                showerBtn.className = "px-4 py-2 rounded-2xl btn-accent font-display font-bold text-sm";
+                showerBtn.textContent = "🚿 Ducha brillante";
+                showerBtn.addEventListener("click", () => {
+                    document.getElementById("bubblesLayerYo").classList.add("hidden");
+                    document.getElementById("bubblesLayerPareja").classList.add("hidden");
+                    animatePetReaction("pareja", "bath", "¡Enjuagados y relucientes! ✨");
+                });
+                itemsRow.append(sponge, showerBtn);
+            } else {
+                instr.textContent = "⚽ Elegí un juguete para hacerlo saltar de alegría:";
+                [
+                    { emoji: "⚽", name: "Pelota rebotona", msg: "¡Boing boing! ¡Qué buen pase! ⚽" },
+                    { emoji: "🌈", name: "Aro arcoíris", msg: "¡Salté por el aro de colores! 🌈" },
+                    { emoji: "🪄", name: "Varita mágica", msg: "¡Lluvia de estrellitas para los dos! ✨" }
+                ].forEach(toy => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "px-4 py-2 rounded-2xl btn-accent font-display font-bold text-xs sm:text-sm";
+                    btn.textContent = `${toy.emoji} ${toy.name}`;
+                    btn.addEventListener("click", () => {
+                        const target = state.activeProfile === "yo" ? "pareja" : "yo";
+                        animatePetReaction(target, "play", toy.msg);
+                    });
+                    itemsRow.appendChild(btn);
+                });
+            }
+        }
+
+        document.querySelectorAll(".care-tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.careTab = btn.dataset.care;
+                document.querySelectorAll(".care-tab-btn").forEach(b => {
+                    const act = b.dataset.care === state.careTab;
+                    b.classList.toggle("btn-accent", act);
+                    b.classList.toggle("pill-surface", !act);
+                });
+                renderCareTray();
+            });
+        });
+
+        function renderPetsStage() {
+            ["yo", "pareja"].forEach(slot => {
+                const prof = state.profiles[slot];
+                const sp = SPECIES_CATALOG[prof.species] || SPECIES_CATALOG.panda;
+                document.getElementById(slot === "yo" ? "petSpeciesLabelYo" : "petSpeciesLabelPareja").textContent = `${sp.emoji} ${sp.name}`;
+                document.getElementById(slot === "yo" ? "petAgeDisplayYo" : "petAgeDisplayPareja").textContent = prof.age;
+                document.getElementById(slot === "yo" ? "svgHolderYo" : "svgHolderPareja").innerHTML = buildPetSVG(prof.species, slot);
+            });
+            updateMetricsBanner();
+        }
+
+        // Eventos Drop & Click en ambos personajes
+        ["yo", "pareja"].forEach(slot => {
+            const zone = document.getElementById(slot === "yo" ? "dropZoneYo" : "dropZonePareja");
+            zone.addEventListener("dragover", e => e.preventDefault());
+            zone.addEventListener("drop", e => {
+                e.preventDefault();
+                let foodName = "algo rico";
+                try {
+                    const p = JSON.parse(e.dataTransfer.getData("text/plain"));
+                    if (p?.label) foodName = `${p.label} ${p.emoji}`;
+                } catch (_) {}
+                animatePetReaction(slot, "eat", `¡Ñam ñam! Me comí ${foodName} de un bocado.`);
+            });
+            zone.addEventListener("click", () => {
+                const sp = SPECIES_CATALOG[state.profiles[slot].species];
+                animatePetReaction(slot, "play", `¡${sp.emoji} Hola! Tocá Llamar, Video o Foto Flash abajo para conectar.`);
+            });
+        });
+
+        // Selector de los 11 personajes
+        let editingSpeciesSlot = "yo";
+        document.querySelectorAll("[data-pick-char]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                editingSpeciesSlot = btn.dataset.pickChar;
+                document.getElementById("charPickerHeading").textContent =
+                    `Personaje de ${state.profiles[editingSpeciesSlot].name} (11 opciones)`;
+                const grid = document.getElementById("charactersGridList");
+                grid.innerHTML = "";
+                Object.values(SPECIES_CATALOG).forEach(sp => {
+                    const active = state.profiles[editingSpeciesSlot].species === sp.id;
+                    const card = document.createElement("button");
+                    card.type = "button";
+                    card.className = `p-3 rounded-2xl flex flex-col items-center gap-1 font-display font-bold text-xs transition-all ${
+                        active ? "btn-accent scale-105" : "pill-surface"
+                    }`;
+                    card.innerHTML = `<span class="text-3xl">${sp.emoji}</span><span>${sp.name}</span>`;
+                    card.addEventListener("click", () => {
+                        state.profiles[editingSpeciesSlot].species = sp.id;
+                        document.getElementById("characterPickerModal").classList.add("hidden");
+                        SoundEngine.playCuteChirp(sp.pitch);
+                        saveAndBroadcast();
+                        renderPetsStage();
+                    });
+                    grid.appendChild(card);
+                });
+                document.getElementById("characterPickerModal").classList.remove("hidden");
+            });
+        });
+        document.getElementById("closeCharPickerBtn").addEventListener("click", () => document.getElementById("characterPickerModal").classList.add("hidden"));
+
+        // Editor de Edad del personaje
+        let editingAgeSlot = "yo";
+        document.querySelectorAll("[data-edit-age]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                editingAgeSlot = btn.dataset.editAge;
+                document.getElementById("customAgeInput").value = state.profiles[editingAgeSlot].age;
+                document.getElementById("ageEditorModal").classList.remove("hidden");
+            });
+        });
+        document.querySelectorAll(".age-preset-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById("customAgeInput").value = btn.dataset.presetAge;
+            });
+        });
+        document.getElementById("closeAgeModalBtn").addEventListener("click", () => document.getElementById("ageEditorModal").classList.add("hidden"));
+        document.getElementById("saveAgeBtn").addEventListener("click", () => {
+            const val = document.getElementById("customAgeInput").value.trim();
+            if (val) {
+                state.profiles[editingAgeSlot].age = val;
+                saveAndBroadcast();
+                renderPetsStage();
+            }
+            document.getElementById("ageEditorModal").classList.add("hidden");
+        });
+
+        // =========================================================================
+        // 8. LLAMADAS Y VIDEOLLAMADAS ENTRE PERSONAJES CON NOTIFICACIÓN
+        // =========================================================================
+        let activeMediaStream = null;
+        let callDurationTimer = null;
+
+        document.querySelectorAll("[data-call-target]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const targetSlot = btn.dataset.callTarget;
+                const mode = btn.dataset.callMode; // "audio" | "video"
+                const callerSlot = targetSlot === "yo" ? "pareja" : "yo";
+                const callerSp = SPECIES_CATALOG[state.profiles[callerSlot].species];
+
+                const signal = {
+                    type: "CALL_REQUEST",
+                    from: callerSlot,
+                    to: targetSlot,
+                    mode,
+                    callerName: state.profiles[callerSlot].name,
+                    callerEmoji: callerSp.emoji
+                };
+                window._pendingCallSignal = signal;
+                SoundEngine.playRingtone();
+                saveAndBroadcast(signal);
+
+                // Mostramos notificación entrante también en esta pantalla para poder probar cambiando de perfil al instante
+                showIncomingCallUI(signal);
+            });
+        });
+
+        function showIncomingCallUI(signal) {
+            window._pendingCallSignal = signal;
+            document.getElementById("incomingCallEmoji").textContent = signal.callerEmoji || "🐼";
+            document.getElementById("incomingCallTitle").textContent = `${signal.callerName} te está llamando...`;
+            document.getElementById("incomingCallSub").textContent = signal.mode === "video" ? "📹 Videollamada entre personajes" : "📞 Llamada de voz";
+            document.getElementById("incomingCallBanner").classList.remove("hidden");
+            SoundEngine.playRingtone();
+        }
+
+        document.getElementById("rejectCallBtn").addEventListener("click", () => {
+            window._pendingCallSignal = null;
+            document.getElementById("incomingCallBanner").classList.add("hidden");
+            saveAndBroadcast({ type: "CALL_ENDED" });
+        });
+
+        document.getElementById("acceptCallBtn").addEventListener("click", () => {
+            const sig = window._pendingCallSignal || { mode: "video" };
+            window._pendingCallSignal = null;
+            document.getElementById("incomingCallBanner").classList.add("hidden");
+            saveAndBroadcast({ type: "CALL_ACCEPTED", mode: sig.mode });
+            openActiveCallUI(sig.mode);
+        });
+
+        async function openActiveCallUI(mode) {
+            const modal = document.getElementById("activeCallModal");
+            const videoEl = document.getElementById("localVideoStream");
+            const fallbackBox = document.getElementById("fallbackCallAvatarBox");
+            const otherSlot = state.activeProfile === "yo" ? "pareja" : "yo";
+            const otherSp = SPECIES_CATALOG[state.profiles[otherSlot].species];
+
+            document.getElementById("callModeTag").textContent = mode === "video" ? "📹 Videollamada" : "📞 Llamada de voz";
+            document.getElementById("activeCallAvatarEmoji").textContent = otherSp.emoji;
+            document.getElementById("activeCallPartnerLabel").textContent = `Hablando con ${state.profiles[otherSlot].name}`;
+            modal.classList.remove("hidden");
+
+            // Intentar abrir cámara/micrófono real si el usuario otorga permiso
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                    activeMediaStream = await navigator.mediaDevices.getUserMedia({
+                        audio: true,
+                        video: mode === "video"
+                    });
+                    if (mode === "video") {
+                        videoEl.srcObject = activeMediaStream;
+                        videoEl.classList.remove("hidden");
+                        fallbackBox.classList.add("hidden");
+                    } else {
+                        videoEl.classList.add("hidden");
+                        fallbackBox.classList.remove("hidden");
+                    }
+                } catch (_) {
+                    videoEl.classList.add("hidden");
+                    fallbackBox.classList.remove("hidden");
+                }
+            }
+
+            let secs = 0;
+            clearInterval(callDurationTimer);
+            callDurationTimer = setInterval(() => {
+                secs++;
+                const mm = String(Math.floor(secs / 60)).padStart(2, "0");
+                const ss = String(secs % 60).padStart(2, "0");
+                document.getElementById("callStatusPill").textContent = `🟢 En llamada · ${mm}:${ss}`;
+            }, 1000);
+        }
+
+        function closeActiveCallUI(notifyRemote = true) {
+            clearInterval(callDurationTimer);
+            if (activeMediaStream) {
+                activeMediaStream.getTracks().forEach(t => t.stop());
+                activeMediaStream = null;
+            }
+            document.getElementById("activeCallModal").classList.add("hidden");
+            if (notifyRemote) saveAndBroadcast({ type: "CALL_ENDED" });
+        }
+
+        document.getElementById("hangupCallBtn").addEventListener("click", () => closeActiveCallUI(true));
+        document.getElementById("toggleCallMuteBtn").addEventListener("click", (e) => {
+            if (!activeMediaStream) return;
+            const tracks = activeMediaStream.getAudioTracks();
+            if (tracks[0]) {
+                tracks[0].enabled = !tracks[0].enabled;
+                e.target.textContent = tracks[0].enabled ? "🎤 Micrófono ON" : "🔇 Muteado";
+            }
+        });
+
+        // =========================================================================
+        // 9. FOTOS INSTANTÁNEAS EFÍMERAS CON TEMPORIZADOR (3s, 5s, 10s, 15s)
+        // =========================================================================
+        let snapTargetSlot = "pareja";
+        let selectedSnapSeconds = 5;
+        let snapPendingDataUrl = "";
+        let snapCountdownInterval = null;
+
+        document.querySelectorAll("[data-snap-target]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                snapTargetSlot = btn.dataset.snapTarget;
+                snapPendingDataUrl = "";
+                document.getElementById("snapSendPreview").classList.add("hidden");
+                document.getElementById("snapCaptionInput").value = "";
+                document.getElementById("snapSendModal").classList.remove("hidden");
+            });
+        });
+        document.getElementById("closeSnapSendBtn").addEventListener("click", () => document.getElementById("snapSendModal").classList.add("hidden"));
+
+        document.querySelectorAll(".snap-sec-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedSnapSeconds = Number(btn.dataset.snapSec);
+                document.querySelectorAll(".snap-sec-btn").forEach(b => {
+                    const act = Number(b.dataset.snapSec) === selectedSnapSeconds;
+                    b.classList.toggle("btn-accent", act);
+                    b.classList.toggle("pill-surface", !act);
+                });
+            });
+        });
+
+        document.getElementById("snapFileInput").addEventListener("change", async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            snapPendingDataUrl = await compressImage(f, 640, 0.75);
+            const prev = document.getElementById("snapSendPreview");
+            prev.src = snapPendingDataUrl;
+            prev.classList.remove("hidden");
+        });
+
+        document.getElementById("confirmSendSnapBtn").addEventListener("click", () => {
+            const imgUrl = snapPendingDataUrl || "https://placehold.co/600x420/fbcfe8/831843?text=📸+Foto+Flash+Sorpresa";
+            const senderSlot = snapTargetSlot === "yo" ? "pareja" : "yo";
+            state.ephemeralSnap = {
+                id: "snap-" + Date.now(),
+                from: senderSlot,
+                to: snapTargetSlot,
+                image: imgUrl,
+                seconds: selectedSnapSeconds,
+                caption: document.getElementById("snapCaptionInput").value.trim()
+            };
+            document.getElementById("snapSendModal").classList.add("hidden");
+            SoundEngine.playCuteChirp(660);
+            saveAndBroadcast();
+            renderSnapInboxBadge();
+            animatePetReaction(senderSlot, "play", `📸 ¡Foto Flash enviada por ${selectedSnapSeconds}s! Tocá el aviso para abrirla.`);
+        });
+
+        function renderSnapInboxBadge() {
+            const badge = document.getElementById("snapInboxBadge");
+            if (state.ephemeralSnap) {
+                badge.classList.remove("hidden");
+                badge.textContent = `📸 ¡Foto Flash (${state.ephemeralSnap.seconds}s)! Abrir`;
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        document.getElementById("snapInboxBadge").addEventListener("click", () => {
+            const snap = state.ephemeralSnap;
+            if (!snap) return;
+
+            document.getElementById("snapViewerImg").src = snap.image;
+            document.getElementById("snapViewerCaption").textContent = snap.caption || "¡Foto instantánea!";
+            let left = snap.seconds;
+            document.getElementById("snapCountdownPill").textContent = `⏱️ ${left}s`;
+            document.getElementById("snapViewerModal").classList.remove("hidden");
+
+            clearInterval(snapCountdownInterval);
+            snapCountdownInterval = setInterval(() => {
+                left--;
+                document.getElementById("snapCountdownPill").textContent = `⏱️ ${Math.max(0, left)}s`;
+                if (left <= 0) {
+                    clearInterval(snapCountdownInterval);
+                    document.getElementById("snapViewerModal").classList.add("hidden");
+                    state.ephemeralSnap = null;
+                    saveAndBroadcast();
+                    renderSnapInboxBadge();
+                    SoundEngine.playPop();
+                }
+            }, 1000);
+        });
+
+        // =========================================================================
+        // 10. BLOQUE 2: CITAS & CALENDARIO CON BLOQUEO DE HORARIOS OCUPADOS
+        // =========================================================================
+        let calCursor = new Date();
+        let calSelectedIso = new Date().toISOString().slice(0, 10);
+        let formCositasSet = new Set(["🧉 Llevar mate", "📸 Sacar fotos"]);
+
+        function checkTodayDateBanner() {
+            const today = new Date().toISOString().slice(0, 10);
+            const todayDates = state.dates.filter(d => d.date === today);
+            const banner = document.getElementById("todayDateAlert");
+            if (todayDates.length > 0) {
+                banner.classList.remove("hidden");
+                document.getElementById("todayDateAlertTitle").textContent = `¡Hoy tienen cita: ${todayDates[0].title}!`;
+                document.getElementById("todayDateAlertSub").textContent = `⏰ ${todayDates[0].time} hs ${todayDates[0].place ? "· 📍 " + todayDates[0].place : ""}`;
+            } else {
+                banner.classList.add("hidden");
+            }
+        }
+
+        document.getElementById("requestBrowserNotifBtn").addEventListener("click", async () => {
+            if ("Notification" in window) await Notification.requestPermission();
+            SoundEngine.playCuteChirp(620);
+        });
+
+        function renderCalendarAndDates() {
+            checkTodayDateBanner();
+            const y = calCursor.getFullYear();
+            const m = calCursor.getMonth();
+            const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            document.getElementById("calMonthHeader").textContent = `${months[m]} ${y}`;
+
+            const firstWeekday = new Date(y, m, 1).getDay();
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const matrix = document.getElementById("calDaysMatrix");
+            matrix.innerHTML = "";
+            for (let i = 0; i < firstWeekday; i++) matrix.appendChild(document.createElement("div"));
+
+            const today = new Date().toISOString().slice(0, 10);
+            for (let d = 1; d <= daysInMonth; d++) {
+                const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+                const hasDate = state.dates.some(x => x.date === iso);
+                const hasBusy = state.busyBlocks.some(x => x.date === iso);
+                const selected = calSelectedIso === iso;
+
+                const cell = document.createElement("button");
+                cell.type = "button";
+                cell.className = `aspect-square rounded-2xl p-1 flex flex-col items-center justify-center font-extrabold transition-all ${
+                    selected ? "btn-accent scale-105" : "pill-surface"
+                } ${iso === today && !selected ? "ring-2 ring-amber-400" : ""}`;
+                cell.innerHTML = `
+                    <span class="text-xs sm:text-sm">${d}</span>
+                    <span class="text-[10px] leading-none">${hasDate ? "❤️" : ""}${hasBusy ? "🔒" : ""}</span>
+                `;
+                cell.addEventListener("click", () => {
+                    calSelectedIso = iso;
+                    renderCalendarAndDates();
+                });
+                matrix.appendChild(cell);
+            }
+
+            // Agenda del día seleccionado
+            document.getElementById("calSelectedDayLabel").textContent = `Agenda del ${formatDateHuman(calSelectedIso)}`;
+            const agendaBox = document.getElementById("calSelectedDayAgenda");
+            const dayDates = state.dates.filter(x => x.date === calSelectedIso);
+            const dayBusies = state.busyBlocks.filter(x => x.date === calSelectedIso);
+
+            if (dayDates.length === 0 && dayBusies.length === 0) {
+                agendaBox.innerHTML = `<p class="text-xs font-semibold opacity-75">Día libre para ambos ✨</p>`;
+            } else {
+                agendaBox.innerHTML = "";
+                dayBusies.forEach(b => {
+                    const div = document.createElement("div");
+                    div.className = "p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-2 text-xs";
+                    div.innerHTML = `
+                        <div>
+                            <div class="font-extrabold">🔒 Ocupado (${escapeHtml(b.who)}): ${b.start} - ${b.end}</div>
+                            <div class="opacity-80">${escapeHtml(b.reason)}</div>
+                        </div>
+                        <button type="button" class="px-2 py-1 rounded-xl pill-surface font-bold">✕</button>
+                    `;
+                    div.querySelector("button").addEventListener("click", () => {
+                        state.busyBlocks = state.busyBlocks.filter(x => x.id !== b.id);
+                        saveAndBroadcast();
+                        renderCalendarAndDates();
+                    });
+                    agendaBox.appendChild(div);
+                });
+
+                dayDates.forEach(dt => {
+                    const div = document.createElement("div");
+                    div.className = "p-2.5 rounded-2xl pill-surface flex items-center justify-between gap-2 text-xs";
+                    div.innerHTML = `
+                        <div>
+                            <div class="font-display font-bold text-sm">❤️ ${escapeHtml(dt.title)}</div>
+                            <div class="opacity-80">⏰ ${dt.time} hs ${dt.place ? "· " + escapeHtml(dt.place) : ""}</div>
+                        </div>
+                        <button type="button" class="px-3 py-1.5 rounded-xl btn-accent font-extrabold">✏️ Editar</button>
+                    `;
+                    div.querySelector("button").addEventListener("click", () => openDateEditor(dt));
+                    agendaBox.appendChild(div);
+                });
+            }
+
+            // Lista completa de citas
+            const allList = document.getElementById("allDatesCardsList");
+            const sorted = [...state.dates].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+            allList.innerHTML = "";
+            sorted.forEach(dt => {
+                const c = document.createElement("div");
+                c.className = "p-3 rounded-2xl pill-surface space-y-1.5";
+                const chips = (dt.cositas || []).map(x => `<span class="px-2 py-0.5 rounded-xl bg-white/50 dark:bg-slate-900/50 text-[11px] font-bold">${escapeHtml(x)}</span>`).join("");
+                c.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="font-display font-bold text-sm">${escapeHtml(dt.title)}</div>
+                        <button type="button" class="px-2.5 py-1 rounded-xl btn-accent text-[11px] font-extrabold">✏️ Editar</button>
+                    </div>
+                    <div class="text-xs font-bold opacity-80">📅 ${formatDateHuman(dt.date)} · ⏰ ${dt.time} hs</div>
+                    <div class="flex flex-wrap gap-1">${chips}</div>
+                `;
+                c.querySelector("button").addEventListener("click", () => openDateEditor(dt));
+                allList.appendChild(c);
+            });
+        }
+
+        document.getElementById("calPrevMonthBtn").addEventListener("click", () => { calCursor.setMonth(calCursor.getMonth() - 1); renderCalendarAndDates(); });
+        document.getElementById("calNextMonthBtn").addEventListener("click", () => { calCursor.setMonth(calCursor.getMonth() + 1); renderCalendarAndDates(); });
+        document.getElementById("quickAddDateDayBtn").addEventListener("click", () => openDateEditor(null, calSelectedIso));
+        document.getElementById("openCreateDateModalBtn").addEventListener("click", () => openDateEditor(null));
+
+        // Bloquear horarios ocupados
+        document.getElementById("openBusyBlockModalBtn").addEventListener("click", () => {
+            document.getElementById("bbDateInput").value = calSelectedIso;
+            document.getElementById("busyBlockModal").classList.remove("hidden");
+        });
+        document.getElementById("closeBusyModalBtn").addEventListener("click", () => document.getElementById("busyBlockModal").classList.add("hidden"));
+        document.getElementById("busyBlockForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            state.busyBlocks.push({
+                id: "busy-" + Date.now(),
+                who: document.getElementById("bbWhoSelect").value,
+                date: document.getElementById("bbDateInput").value,
+                start: document.getElementById("bbStartInput").value,
+                end: document.getElementById("bbEndInput").value,
+                reason: document.getElementById("bbReasonInput").value.trim()
+            });
+            document.getElementById("busyBlockModal").classList.add("hidden");
+            SoundEngine.playCuteChirp(420);
+            saveAndBroadcast();
+            renderCalendarAndDates();
+        });
+
+        // Formulario Citas con detector de cruce horario
+        function renderFormCositas() {
+            const box = document.getElementById("dfCositasGrid");
+            box.innerHTML = "";
+            const all = new Set([...DEFAULT_COSITAS, ...formCositasSet]);
+            all.forEach(item => {
+                const act = formCositasSet.has(item);
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `px-2.5 py-1 rounded-xl text-xs font-extrabold ${act ? "btn-accent" : "pill-surface opacity-80"}`;
+                b.textContent = item;
+                b.addEventListener("click", () => {
+                    if (formCositasSet.has(item)) formCositasSet.delete(item);
+                    else formCositasSet.add(item);
+                    renderFormCositas();
+                });
+                box.appendChild(b);
+            });
+        }
+
+        function evaluateScheduleConflict() {
+            const d = document.getElementById("dfDate").value;
+            const t = document.getElementById("dfTime").value;
+            const warn = document.getElementById("scheduleConflictWarning");
+            if (!d || !t) { warn.classList.add("hidden"); return; }
+
+            const conflict = state.busyBlocks.find(b => b.date === d && t >= b.start && t <= b.end);
+            if (conflict) {
+                warn.textContent = `⚠️ Atención: ${conflict.who} tiene ocupado ese día de ${conflict.start} a ${conflict.end} (${conflict.reason}).`;
+                warn.classList.remove("hidden");
+            } else {
+                warn.classList.add("hidden");
+            }
+        }
+
+        document.getElementById("dfDate").addEventListener("change", evaluateScheduleConflict);
+        document.getElementById("dfTime").addEventListener("change", evaluateScheduleConflict);
+
+        function openDateEditor(existing = null, defaultIso = null) {
+            const del = document.getElementById("dfDeleteBtn");
+            if (existing) {
+                document.getElementById("dateFormHeading").textContent = "✏️ Editar Cita";
+                document.getElementById("editingDateId").value = existing.id;
+                document.getElementById("dfTitle").value = existing.title;
+                document.getElementById("dfDate").value = existing.date;
+                document.getElementById("dfTime").value = existing.time;
+                document.getElementById("dfPlace").value = existing.place || "";
+                document.getElementById("dfNote").value = existing.note || "";
+                formCositasSet = new Set(existing.cositas || []);
+                del.classList.remove("hidden");
+            } else {
+                document.getElementById("dateFormHeading").textContent = "💕 Nueva Cita";
+                document.getElementById("editingDateId").value = "";
+                document.getElementById("dfTitle").value = "";
+                document.getElementById("dfDate").value = defaultIso || new Date().toISOString().slice(0, 10);
+                document.getElementById("dfTime").value = "18:00";
+                document.getElementById("dfPlace").value = "";
+                document.getElementById("dfNote").value = "";
+                formCositasSet = new Set(["🧉 Llevar mate", "📸 Sacar fotos"]);
+                del.classList.add("hidden");
+            }
+            renderFormCositas();
+            evaluateScheduleConflict();
+            document.getElementById("dateFormModal").classList.remove("hidden");
+        }
+
+        document.getElementById("dfAddCositaBtn").addEventListener("click", () => {
+            const inp = document.getElementById("dfCustomCosita");
+            if (inp.value.trim()) {
+                formCositasSet.add("✨ " + inp.value.trim());
+                inp.value = "";
+                renderFormCositas();
+            }
+        });
+        document.getElementById("closeDateFormBtn").addEventListener("click", () => document.getElementById("dateFormModal").classList.add("hidden"));
+        document.getElementById("cancelDateFormBtn").addEventListener("click", () => document.getElementById("dateFormModal").classList.add("hidden"));
+
+        document.getElementById("dateFormElement").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const id = document.getElementById("editingDateId").value;
+            const item = {
+                id: id || "date-" + Date.now(),
+                title: document.getElementById("dfTitle").value.trim(),
+                date: document.getElementById("dfDate").value,
+                time: document.getElementById("dfTime").value,
+                place: document.getElementById("dfPlace").value.trim(),
+                cositas: Array.from(formCositasSet),
+                note: document.getElementById("dfNote").value.trim()
+            };
+            if (id) {
+                const idx = state.dates.findIndex(x => x.id === id);
+                if (idx !== -1) state.dates[idx] = item;
+            } else {
+                state.dates.push(item);
+            }
+            document.getElementById("dateFormModal").classList.add("hidden");
+            SoundEngine.playCuteChirp(640);
+            saveAndBroadcast();
+            renderCalendarAndDates();
+        });
+
+        document.getElementById("dfDeleteBtn").addEventListener("click", () => {
+            const id = document.getElementById("editingDateId").value;
+            state.dates = state.dates.filter(x => x.id !== id);
+            document.getElementById("dateFormModal").classList.add("hidden");
+            saveAndBroadcast();
+            renderCalendarAndDates();
+        });
+
+        // =========================================================================
+        // 11. BLOQUE 3: CUADERNOS DE RECUERDOS + EDITOR PREVIO DE FOTOS
+        // =========================================================================
+        function getCurrentNotebook() {
+            return state.notebooks.find(n => n.id === state.activeNotebookId) || state.notebooks[0];
+        }
+
+        function renderNotebookViewer(flipDir = null) {
+            // Tabs de cuadernos
+            const tabsRow = document.getElementById("notebooksTabsRow");
+            tabsRow.innerHTML = "";
+            state.notebooks.forEach(nb => {
+                const act = nb.id === state.activeNotebookId;
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition-all ${act ? "btn-accent scale-105" : "pill-surface"}`;
+                b.textContent = `${nb.color || "📖"} ${nb.title} (${nb.pages.length})`;
+                b.addEventListener("click", () => {
+                    state.activeNotebookId = nb.id;
+                    state.activePageIndex = 0;
+                    SoundEngine.playPageTurn();
+                    renderNotebookViewer("next");
+                });
+                tabsRow.appendChild(b);
+            });
+
+            const sheet = document.getElementById("notebookSheetCard");
+            sheet.classList.remove("flip-next-anim", "flip-prev-anim");
+            if (flipDir === "next") { void sheet.offsetWidth; sheet.classList.add("flip-next-anim"); }
+            if (flipDir === "prev") { void sheet.offsetWidth; sheet.classList.add("flip-prev-anim"); }
+
+            const nb = getCurrentNotebook();
+            const body = document.getElementById("notebookSheetBody");
+            const counter = document.getElementById("nbPageCounterText");
+
+            if (!nb || nb.pages.length === 0) {
+                counter.textContent = "Página 0 de 0";
+                body.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="text-5xl">📸</div>
+                        <h3 class="font-display font-bold text-lg">Cuaderno "${escapeHtml(nb?.title || "")}" sin páginas aún</h3>
+                        <p class="text-xs font-semibold opacity-75">Tocá "📷 Agregar Foto / Hoja" para editar una imagen y pegarla acá.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.activePageIndex >= nb.pages.length) state.activePageIndex = nb.pages.length - 1;
+            if (state.activePageIndex < 0) state.activePageIndex = 0;
+
+            const pg = nb.pages[state.activePageIndex];
+            counter.textContent = `Página ${state.activePageIndex + 1} de ${nb.pages.length}`;
+
+            body.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full pill-surface text-xs font-extrabold">📅 ${formatDateHuman(pg.date)}</span>
+                    <button type="button" id="deleteCurrentPageBtn" class="px-3 py-1 rounded-xl pill-surface text-xs font-extrabold text-rose-600">🗑️ Quitar hoja</button>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl">${escapeHtml(pg.title)}</h3>
+                <div class="rounded-3xl overflow-hidden border-2 border-white/75 shadow-lg max-h-80 bg-black/10 flex items-center justify-center">
+                    <img src="${pg.photo}" alt="${escapeHtml(pg.title)}" class="w-full max-h-80 object-cover">
+                </div>
+                <div class="p-3.5 rounded-2xl pill-surface">
+                    <p class="text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(pg.description)}</p>
+                </div>
+            `;
+
+            document.getElementById("deleteCurrentPageBtn").addEventListener("click", () => {
+                nb.pages.splice(state.activePageIndex, 1);
+                saveAndBroadcast();
+                renderNotebookViewer();
+            });
+        }
+
+        document.getElementById("nbPrevPageBtn").addEventListener("click", () => {
+            const nb = getCurrentNotebook();
+            if (!nb || nb.pages.length <= 1) return;
+            SoundEngine.playPageTurn();
+            state.activePageIndex = (state.activePageIndex - 1 + nb.pages.length) % nb.pages.length;
+            renderNotebookViewer("prev");
+        });
+        document.getElementById("nbNextPageBtn").addEventListener("click", () => {
+            const nb = getCurrentNotebook();
+            if (!nb || nb.pages.length <= 1) return;
+            SoundEngine.playPageTurn();
+            state.activePageIndex = (state.activePageIndex + 1) % nb.pages.length;
+            renderNotebookViewer("next");
+        });
+
+        document.getElementById("openNewNotebookBtn").addEventListener("click", () => {
+            const name = prompt("Nombre del nuevo cuaderno (ej. Escapadas, Nuestras Citas):") || "";
+            if (!name.trim()) return;
+            const icons = ["💕", "🌟", "🐼", "🦕", "✈️", "🍓"];
+            const nb = {
+                id: "nb-" + Date.now(),
+                title: name.trim(),
+                color: icons[state.notebooks.length % icons.length],
+                pages: []
+            };
+            state.notebooks.push(nb);
+            state.activeNotebookId = nb.id;
+            state.activePageIndex = 0;
+            saveAndBroadcast();
+            renderNotebookViewer();
+        });
+
+        // Editor previo de fotos (Canvas con brillo, contraste, filtros, rotación y recorte cuadrado)
+        let peSourceImg = null;
+        let peFilter = "none";
+        let peRotation = 0;
+        let peSquareCrop = false;
+
+        function redrawPhotoEditorCanvas() {
+            const canvas = document.getElementById("photoEditorCanvas");
+            const ctx = canvas.getContext("2d");
+            if (!peSourceImg) {
+                canvas.width = 420; canvas.height = 240;
+                ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 0, 420, 240);
+                ctx.fillStyle = "#334155"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center";
+                ctx.fillText("📷 Elegí una foto para editar", 210, 125);
+                return;
+            }
+
+            const bright = document.getElementById("peBrightnessRange").value;
+            const contrast = document.getElementById("peContrastRange").value;
+            document.getElementById("peBrightVal").textContent = bright + "%";
+            document.getElementById("peContrastVal").textContent = contrast + "%";
+
+            let filterCss = `brightness(${bright}%) contrast(${contrast}%) `;
+            if (peFilter === "warm") filterCss += "sepia(28%) saturate(135%)";
+            else if (peFilter === "vintage") filterCss += "sepia(55%) contrast(92%)";
+            else if (peFilter === "bw") filterCss += "grayscale(100%)";
+            else if (peFilter === "pastel") filterCss += "saturate(85%) brightness(112%)";
+
+            const rotated = peRotation % 180 !== 0;
+            const rawW = rotated ? peSourceImg.height : peSourceImg.width;
+            const rawH = rotated ? peSourceImg.width : peSourceImg.height;
+
+            let targetW = rawW, targetH = rawH;
+            if (peSquareCrop) {
+                const side = Math.min(rawW, rawH);
+                targetW = side; targetH = side;
+            }
+
+            const maxDim = 640;
+            const scale = Math.min(1, maxDim / Math.max(targetW, targetH));
+            canvas.width = Math.round(targetW * scale);
+            canvas.height = Math.round(targetH * scale);
+
+            ctx.save();
+            ctx.filter = filterCss;
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((peRotation * Math.PI) / 180);
+
+            const drawW = Math.round(peSourceImg.width * scale);
+            const drawH = Math.round(peSourceImg.height * scale);
+            ctx.drawImage(peSourceImg, -drawW / 2, -drawH / 2, drawW, drawH);
+            ctx.restore();
+        }
+
+        document.getElementById("openAddPageModalBtn").addEventListener("click", () => {
+            peSourceImg = null;
+            peFilter = "none";
+            peRotation = 0;
+            peSquareCrop = false;
+            document.getElementById("peBrightnessRange").value = 100;
+            document.getElementById("peContrastRange").value = 100;
+            document.getElementById("peDateInput").value = new Date().toISOString().slice(0, 10);
+            document.getElementById("peTitleInput").value = "";
+            document.getElementById("peDescInput").value = "";
+            redrawPhotoEditorCanvas();
+            document.getElementById("photoEditorModal").classList.remove("hidden");
+        });
+        document.getElementById("closePhotoEditorBtn").addEventListener("click", () => document.getElementById("photoEditorModal").classList.add("hidden"));
+
+        document.getElementById("peFileInput").addEventListener("change", (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => { peSourceImg = img; redrawPhotoEditorCanvas(); };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(f);
+        });
+
+        document.getElementById("peRotateBtn").addEventListener("click", () => { peRotation = (peRotation + 90) % 360; redrawPhotoEditorCanvas(); });
+        document.getElementById("peCropToggleBtn").addEventListener("click", (e) => {
+            peSquareCrop = !peSquareCrop;
+            e.target.classList.toggle("btn-accent", peSquareCrop);
+            e.target.classList.toggle("pill-surface", !peSquareCrop);
+            redrawPhotoEditorCanvas();
+        });
+        document.getElementById("peBrightnessRange").addEventListener("input", redrawPhotoEditorCanvas);
+        document.getElementById("peContrastRange").addEventListener("input", redrawPhotoEditorCanvas);
+
+        document.querySelectorAll(".pe-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                peFilter = btn.dataset.filter;
+                document.querySelectorAll(".pe-filter-btn").forEach(b => {
+                    const act = b.dataset.filter === peFilter;
+                    b.classList.toggle("btn-accent", act);
+                    b.classList.toggle("pill-surface", !act);
+                });
+                redrawPhotoEditorCanvas();
+            });
+        });
+
+        document.getElementById("saveEditedPageBtn").addEventListener("click", () => {
+            const canvas = document.getElementById("photoEditorCanvas");
+            const dataUrl = peSourceImg
+                ? canvas.toDataURL("image/jpeg", 0.78)
+                : "https://placehold.co/640x400/fde68a/713f12?text=📸+Recuerdo+Especial";
+
+            const nb = getCurrentNotebook();
+            nb.pages.push({
+                id: "pg-" + Date.now(),
+                date: document.getElementById("peDateInput").value || new Date().toISOString().slice(0, 10),
+                title: document.getElementById("peTitleInput").value.trim() || "Recuerdo especial",
+                photo: dataUrl,
+                description: document.getElementById("peDescInput").value.trim() || "Un momento lindo guardado juntos."
+            });
+            state.activePageIndex = nb.pages.length - 1;
+            document.getElementById("photoEditorModal").classList.add("hidden");
+            SoundEngine.playPageTurn();
+            saveAndBroadcast();
+            renderNotebookViewer("next");
+        });
+
+        // =========================================================================
+        // 12. BLOQUE 4: MENSAJES, NOTAS DE VOZ Y ALERTA 🚨 IMPORTANTE
+        // =========================================================================
+        function renderUrgentAlertState() {
+            const banner = document.getElementById("globalUrgentBanner");
+            if (state.urgentAlert) {
+                banner.classList.remove("hidden");
+                const senderName = state.profiles[state.urgentAlert.from]?.name || "Pareja";
+                document.getElementById("urgentBannerSender").textContent = `🚨 ALERTA IMPORTANTE DE ${senderName.toUpperCase()} (${state.urgentAlert.time})`;
+                document.getElementById("urgentBannerText").textContent = state.urgentAlert.text;
+            } else {
+                banner.classList.add("hidden");
+            }
+
+            const histBox = document.getElementById("urgentHistoryList");
+            histBox.innerHTML = "";
+            state.urgentHistory.slice(-4).reverse().forEach(item => {
+                const row = document.createElement("div");
+                row.className = "p-2 rounded-xl pill-surface flex justify-between";
+                row.innerHTML = `<span>🚨 <b>${escapeHtml(item.sender)}:</b> ${escapeHtml(item.text)}</span><span class="opacity-70">${item.time}</span>`;
+                histBox.appendChild(row);
+            });
+        }
+
+        document.querySelectorAll(".quick-urgent-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById("urgentInputText").value = btn.dataset.quickUrgent;
+            });
+        });
+
+        document.getElementById("triggerUrgentAlarmBtn").addEventListener("click", () => {
+            const txt = document.getElementById("urgentInputText").value.trim() || "¡Aviso importante! Mirá la pantalla 🚨";
+            const senderName = state.profiles[state.activeProfile].name;
+            const time = getNowHHMM();
+            state.urgentAlert = { id: "urg-" + Date.now(), from: state.activeProfile, text: txt, time };
+            state.urgentHistory.push({ sender: senderName, text: txt, time });
+            document.getElementById("urgentInputText").value = "";
+            SoundEngine.playUrgentAlarm();
+            saveAndBroadcast({ type: "URGENT_ALARM" });
+            renderUrgentAlertState();
+        });
+
+        document.getElementById("ackUrgentBtn").addEventListener("click", () => {
+            state.urgentAlert = null;
+            saveAndBroadcast();
+            renderUrgentAlertState();
+        });
+
+        function renderChatMessages() {
+            const thread = document.getElementById("chatMessagesThread");
+            thread.innerHTML = "";
+            state.messages.forEach(m => {
+                const isMine = m.from === state.activeProfile;
+                const sender = state.profiles[m.from];
+                const sp = SPECIES_CATALOG[sender.species] || SPECIES_CATALOG.panda;
+
+                const row = document.createElement("div");
+                row.className = `flex flex-col ${isMine ? "items-end" : "items-start"}`;
+
+                if (m.type === "voice") {
+                    row.innerHTML = `
+                        <div class="max-w-[82%] p-3 rounded-2xl ${isMine ? "btn-accent" : "pill-surface"} space-y-1">
+                            <div class="text-[11px] font-extrabold opacity-85">${sp.emoji} Nota de voz de ${escapeHtml(sender.name)}</div>
+                            ${m.audioUrl
+                                ? `<audio controls src="${m.audioUrl}" class="h-8 max-w-[210px]"></audio>`
+                                : `<button type="button" class="sim-voice-play px-3 py-1 rounded-xl bg-white/25 text-xs font-extrabold">▶️ Reproducir nota de voz (${m.duration || "3s"})</button>`
+                            }
+                        </div>
+                        <span class="text-[10px] opacity-70 mt-0.5 px-1">${m.time}</span>
+                    `;
+                    const simBtn = row.querySelector(".sim-voice-play");
+                    if (simBtn) simBtn.addEventListener("click", () => SoundEngine.playCuteChirp(sp.pitch));
+                } else {
+                    row.innerHTML = `
+                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold ${isMine ? "btn-accent" : "pill-surface"}">
+                            ${escapeHtml(m.content)}
+                        </div>
+                        <span class="text-[10px] opacity-70 mt-0.5 px-1">${sp.emoji} ${escapeHtml(sender.name)} · ${m.time}</span>
+                    `;
+                }
+                thread.appendChild(row);
+            });
+            thread.scrollTop = thread.scrollHeight;
+        }
+
+        document.getElementById("chatSendForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = document.getElementById("chatMessageInput");
+            const txt = inp.value.trim();
+            if (!txt) return;
+            state.messages.push({
+                id: "msg-" + Date.now(),
+                from: state.activeProfile,
+                type: "text",
+                content: txt,
+                time: getNowHHMM()
+            });
+            inp.value = "";
+            SoundEngine.playCuteChirp(600);
+            saveAndBroadcast({ type: "NEW_MESSAGE" });
+            renderChatMessages();
+        });
+
+        // Grabación de Notas de Voz (MediaRecorder con respaldo si no hay hardware)
+        let voiceRecorder = null;
+        let voiceChunks = [];
+        let isRecordingVoice = false;
+
+        document.getElementById("voiceRecordBtn").addEventListener("click", async () => {
+            const statusLine = document.getElementById("recordingStatusLine");
+            const recBtn = document.getElementById("voiceRecordBtn");
+
+            if (!isRecordingVoice) {
+                isRecordingVoice = true;
+                recBtn.classList.add("bg-rose-600", "text-white");
+                statusLine.classList.remove("hidden");
+                voiceChunks = [];
+
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    voiceRecorder = new MediaRecorder(stream);
+                    voiceRecorder.ondataavailable = ev => { if (ev.data.size > 0) voiceChunks.push(ev.data); };
+                    voiceRecorder.onstop = () => {
+                        stream.getTracks().forEach(t => t.stop());
+                        const blob = new Blob(voiceChunks, { type: "audio/webm" });
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            state.messages.push({
+                                id: "voc-" + Date.now(),
+                                from: state.activeProfile,
+                                type: "voice",
+                                audioUrl: reader.result,
+                                time: getNowHHMM()
+                            });
+                            saveAndBroadcast({ type: "NEW_MESSAGE" });
+                            renderChatMessages();
+                        };
+                        reader.readAsDataURL(blob);
+                    };
+                    voiceRecorder.start();
+                } catch (_) {
+                    // Si el navegador bloquea micrófono, preparamos nota de voz rápida
+                    voiceRecorder = null;
+                }
+            } else {
+                isRecordingVoice = false;
+                recBtn.classList.remove("bg-rose-600", "text-white");
+                statusLine.classList.add("hidden");
+
+                if (voiceRecorder && voiceRecorder.state !== "inactive") {
+                    voiceRecorder.stop();
+                } else {
+                    state.messages.push({
+                        id: "voc-" + Date.now(),
+                        from: state.activeProfile,
+                        type: "voice",
+                        duration: "4s",
+                        time: getNowHHMM()
+                    });
+                    SoundEngine.playCuteChirp(580);
+                    saveAndBroadcast({ type: "NEW_MESSAGE" });
+                    renderChatMessages();
+                }
+            }
+        });
+
+        // =========================================================================
+        // 13. UTILIDADES Y SEGUIMIENTO OCULAR GLOBAL
+        // =========================================================================
+        function compressImage(file, maxSide = 640, quality = 0.75) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        if (w > maxSide || h > maxSide) {
+                            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+                            else { w = Math.round(w * maxSide / h); h = maxSide; }
+                        }
+                        const c = document.createElement("canvas");
+                        c.width = w; c.height = h;
+                        c.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve(c.toDataURL("image/jpeg", quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function startGlobalEyeAndBlinkLoop() {
+            setInterval(() => {
+                ["yo", "pareja"].forEach(slot => {
+                    const l = document.getElementById(`lidL_${slot}`);
+                    const r = document.getElementById(`lidR_${slot}`);
+                    if (l && r) {
+                        l.setAttribute("opacity", "1"); r.setAttribute("opacity", "1");
+                        setTimeout(() => { l.setAttribute("opacity", "0"); r.setAttribute("opacity", "0"); }, 140);
+                    }
+                });
+            }, 3400);
+
+            const moveEyes = (cx, cy) => {
+                ["yo", "pareja"].forEach(slot => {
+                    const svg = document.getElementById(`petSvg_${slot}`);
+                    if (!svg) return;
+                    const rect = svg.getBoundingClientRect();
+                    if (!rect.width) return;
+                    const dx = Math.max(-1, Math.min(1, (cx - (rect.left + rect.width / 2)) / 240));
+                    const dy = Math.max(-1, Math.min(1, (cy - (rect.top + rect.height / 2)) / 240));
+                    const pL = document.getElementById(`pupilL_${slot}`);
+                    const pR = document.getElementById(`pupilR_${slot}`);
+                    if (pL && pR) {
+                        pL.style.transform = `translate(${(dx * 3.4).toFixed(1)}px, ${(dy * 2.8).toFixed(1)}px)`;
+                        pR.style.transform = `translate(${(dx * 3.4).toFixed(1)}px, ${(dy * 2.8).toFixed(1)}px)`;
+                    }
+                });
+            };
+            window.addEventListener("mousemove", e => moveEyes(e.clientX, e.clientY));
+            window.addEventListener("touchmove", e => {
+                if (e.touches[0]) moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+        }
+
+        document.getElementById("toggleAudioFxBtn").addEventListener("click", () => {
+            const on = SoundEngine.toggleMute();
+            document.getElementById("audioFxLabel").textContent = on ? "🔊" : "🔇";
+            if (on) SoundEngine.playCuteChirp(600);
+        });
+
+        function renderAll() {
+            renderHeaderProfiles();
+            renderPetsStage();
+            renderCareTray();
+            renderSnapInboxBadge();
+            renderCalendarAndDates();
+            renderNotebookViewer();
+            renderUrgentAlertState();
+            renderChatMessages();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadSavedState();
+            applyPalette(state.palette, false);
+            renderAll();
+            switchBlock("mundo");
+            startGlobalEyeAndBlinkLoop();
+        });
+    </script>
+</body>
+</html>
